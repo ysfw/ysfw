@@ -7,7 +7,7 @@
 .gig-card {
   transform-box: fill-box;
   transform-origin: center;
-  animation: cardEnter 650ms cubic-bezier(0.33, 1, 0.68, 1) 0.56s both;
+  animation: cardEnter 650ms cubic-bezier(0.33, 1, 0.68, 1) 0.48s both;
 }
 @keyframes cardEnter {
   from { opacity: 0; transform: translateY(5px) scale(0.985); }
@@ -36,7 +36,7 @@
     <g transform="translate(20, 16) scale(1.0833)"><polygon points="8,2.5 16,2.5 21.5,8 21.5,16 16,21.5 8,21.5 2.5,16 2.5,8" fill="#0b1a22" stroke="#18d8e8" stroke-width="1.25" stroke-dasharray="7 3"/><polygon points="12,12 18.5,5.5 20.5,10" fill="#fcee0a" opacity="0.35"/><line x1="12" y1="12" x2="18.6" y2="5.4" stroke="#fcee0a" stroke-width="1.4" stroke-linecap="square"/><path d="M 12 2.2 V 6 M 12 18 V 21.8 M 2.2 12 H 6 M 18 12 H 21.8" stroke="#f43f5e" stroke-width="1.4" stroke-linecap="square"/><polygon points="12,9 15,12 12,15 9,12" fill="#f43f5e" stroke="#fcee0a" stroke-width="0.8"/></g>
 
     <text x="60" y="24" class="mono" font-size="8.8" font-weight="700" letter-spacing="1.2" fill="#e3d622">
-      GIG-07 <tspan fill="#f43f5e">//</tspan> <tspan fill="#a1a8bc">JAVA</tspan>
+      GIG-06 <tspan fill="#f43f5e">//</tspan> <tspan fill="#a1a8bc">JAVA</tspan>
     </text>
     <text x="60" y="43" class="sans" font-size="16" font-weight="700" letter-spacing="0.2" fill="#f2f3f7">
       Hide &amp; Seek
