@@ -30,12 +30,35 @@ jobs:
 
       - name: Commit updated SVGs
         run: |
+          if git diff --quiet -- assets/contrib.svg assets/codeforces.svg assets/leetcode.svg; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          # Bump the query string on live SVG URLs in README.md so GitHub/CDN and
+          # browser caches fetch the newly generated SVGs immediately instead of
+          # serving stale max-age=300 copies.
+          python3 - <<'PY'
+          import datetime as dt
+          import pathlib
+          import re
+          import sys
+
+          readme_path = pathlib.Path("README.md")
+          text = readme_path.read_text(encoding="utf-8")
+          version = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M%S")
+          pattern = re.compile(
+              r"(https://raw\.githubusercontent\.com/ysfw/ysfw/main/assets/(?:contrib|codeforces|leetcode)\.svg)(?:\?v=\d+)?"
+          )
+          updated, count = pattern.subn(rf"\1?v={version}", text)
+          if count != 3:
+              sys.exit(f"Expected 3 live SVG URLs in README.md, found {count}.")
+          readme_path.write_text(updated, encoding="utf-8")
+          print(f"Bumped README.md live SVG cache-buster to v={version}.")
+          PY
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/contrib.svg assets/codeforces.svg assets/leetcode.svg
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-          else
-            git commit -m "chore(profile): refresh live activity & CP SVGs"
-            git push
-          fi
+          git add assets/contrib.svg assets/codeforces.svg assets/leetcode.svg README.md
+          git commit -m "chore(profile): refresh live activity & CP SVGs"
+          git push
