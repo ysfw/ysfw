@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="434" height="136" viewBox="0 0 434 136" role="img" aria-label="Project: CSED_Vault — TypeScript">
+  <title>Project: CSED_Vault — TypeScript</title>
+  <style><![CDATA[
+.sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; }
+.num { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-variant-numeric: tabular-nums; }
+.gig-card {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cardEnter 650ms cubic-bezier(0.33, 1, 0.68, 1) 0.72s both;
+}
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(5px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes cardEnterFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gig-card { animation: cardEnterFade 260ms ease both; transform: none; }
+}
+]]></style>
+  
+  
+  <g class="gig-card">
+    <path d="M 2 2 L 432 2 L 432 120 L 418 134 L 2 134 Z"
+          fill="#101015" stroke="#272733" stroke-width="1.2"/>
+    <!-- Yellow primary rail + Relic Crimson top-right bracket -->
+    <rect x="2" y="2" width="3" height="38" fill="#fcee0a"/>
+    <path d="M 420 2 L 432 2 L 432 14" fill="none" stroke="#f43f5e" stroke-width="1.6"/>
+
+    <!-- Bespoke 34x34 Project Emblem Socket -->
+    <path d="M 21 12 L 50 12 L 50 41 L 45 46 L 16 46 L 16 17 Z"
+          fill="#0a0a0e" stroke="#272733" stroke-width="1"/>
+    <g transform="translate(20, 16) scale(1.0833)"><polygon points="3,4 19,4 21,6 21,20 5,20 3,18" fill="#0b1a22" stroke="#18d8e8" stroke-width="1.4" stroke-linejoin="miter"/><polygon points="12,7.2 16.2,9.6 16.2,14.4 12,16.8 7.8,14.4 7.8,9.6" fill="#0a0a0e" stroke="#fcee0a" stroke-width="1.3"/><line x1="12" y1="7.4" x2="12" y2="10.2" stroke="#fcee0a" stroke-width="1.2"/><line x1="12" y1="13.8" x2="12" y2="16.6" stroke="#fcee0a" stroke-width="1.2"/><rect x="10.5" y="10.5" width="3" height="3" fill="#f43f5e"/><rect x="4.8" y="6" width="2" height="2" fill="#f43f5e"/><rect x="17.2" y="16" width="2" height="2" fill="#18d8e8"/></g>
+
+    <text x="60" y="24" class="mono" font-size="8.8" font-weight="700" letter-spacing="1.2" fill="#e3d622">
+      GIG-09 <tspan fill="#f43f5e">//</tspan> <tspan fill="#a1a8bc">TYPESCRIPT</tspan>
+    </text>
+    <text x="60" y="43" class="sans" font-size="16" font-weight="700" letter-spacing="0.2" fill="#f2f3f7">
+      CSED_Vault
+    </text>
+
+    <!-- Relic Crimson launch arrow -->
+    <g transform="translate(402, 16)" fill="none" stroke="#f43f5e" stroke-width="1.6" stroke-linecap="square">
+      <path d="M 2 11 L 11 2 M 4 2 L 11 2 L 11 9"/>
+    </g>
+
+    <line x1="16" y1="54" x2="416" y2="54" stroke="#1f1f29" stroke-width="1"/>
+
+    <text x="16" y="74" class="sans" font-size="12.2" fill="#c2c7d4">Department resource hub for student links, notes</text>
+    <text x="16" y="92" class="sans" font-size="12.2" fill="#c2c7d4">&amp; advice organized by subject &amp; chapter.</text>
+
+    <rect x="16" y="109" width="5" height="5" fill="#f43f5e"/>
+    <text x="27" y="115.5" class="mono" font-size="9" letter-spacing="0.8" fill="#8c92a6">
+      ysfw/CSED_Vault
+    </text>
+    <path d="M 348 102 L 416 102 L 416 118 L 412 122 L 348 122 Z" fill="#17171f" stroke="#3b3714" stroke-width="1"/><text x="382" y="115" text-anchor="middle" class="mono" font-size="8.6" font-weight="600" letter-spacing="0.8" fill="#a89f20">SUPABASE</text><path d="M 279.5 102 L 341 102 L 341 118 L 337 122 L 279.5 122 Z" fill="#17171f" stroke="#3b3714" stroke-width="1"/><text x="310.25" y="115" text-anchor="middle" class="mono" font-size="8.6" font-weight="600" letter-spacing="0.8" fill="#a89f20">ANGULAR</text>
+  </g>
+    
+</svg>
