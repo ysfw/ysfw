@@ -335,18 +335,16 @@ PROJECT_ICONS: dict[str, str] = {
         f'<rect x="16.2" y="13.8" width="3.2" height="3.2" fill="{CYAN}"/>'
     ),
     "Huffman": (
-        # Variable-length binary Huffman tree compressing to a crimson bitstream bar
-        f'<line x1="12" y1="5.2" x2="6.5" y2="11.8" stroke="{CYAN}" stroke-width="1.35"/>'
-        f'<line x1="12" y1="5.2" x2="17" y2="11.8" stroke="{CYAN}" stroke-width="1.35"/>'
-        f'<line x1="17" y1="11.8" x2="13.5" y2="17.5" stroke="{YELLOW}" stroke-width="1.3"/>'
-        f'<line x1="17" y1="11.8" x2="20" y2="17.5" stroke="{YELLOW}" stroke-width="1.3"/>'
-        f'<polygon points="12,2.4 15,5.4 12,8.4 9,5.4" fill="{YELLOW}" stroke="{SURFACE_DEEP}" stroke-width="0.7"/>'
-        f'<rect x="4.5" y="10.4" width="4" height="4" fill="{CYAN}"/>'
-        f'<rect x="15.2" y="10" width="3.6" height="3.6" fill="{CYAN_DARK}" stroke="{YELLOW}" stroke-width="1.15"/>'
-        f'<rect x="11.9" y="16.2" width="3.2" height="3.2" fill="{RED}"/>'
-        f'<rect x="18.4" y="16.2" width="3.2" height="3.2" fill="{YELLOW}"/>'
-        f'<rect x="3.2" y="18.4" width="2.2" height="2.6" fill="{RED}"/>'
-        f'<rect x="6.2" y="18.4" width="3.8" height="2.6" fill="{YELLOW}"/>'
+        # Opposing cyan compression chevrons clamping a compact yellow core shard + crimson locks
+        f'<polygon points="2.5,4.5 6.8,4.5 10.6,12 6.8,19.5 2.5,19.5 6.3,12" '
+        f'fill="{CYAN_DARK}" stroke="{CYAN}" stroke-width="1.35" stroke-linejoin="miter"/>'
+        f'<polygon points="21.5,4.5 17.2,4.5 13.4,12 17.2,19.5 21.5,19.5 17.7,12" '
+        f'fill="{CYAN_DARK}" stroke="{CYAN}" stroke-width="1.35" stroke-linejoin="miter"/>'
+        f'<polygon points="12,3.2 15.2,6.4 15.2,17.6 12,20.8 8.8,17.6 8.8,6.4" '
+        f'fill="{RED_DARK}" stroke="{YELLOW}" stroke-width="1.4" stroke-linejoin="miter"/>'
+        f'<rect x="10.8" y="6.8" width="2.4" height="10.4" fill="{YELLOW}"/>'
+        f'<polygon points="9.2,1.8 14.8,1.8 12,4.8" fill="{RED}"/>'
+        f'<polygon points="9.2,22.2 14.8,22.2 12,19.2" fill="{RED}"/>'
     ),
     "CSED_Vault": (
         # Armored knowledge vault door with yellow hex dial & crimson locking bolt
