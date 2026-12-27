@@ -8,10 +8,10 @@
     .hero-plate {
   transform-box: fill-box;
   transform-origin: center;
-  animation: cardEnter 260ms cubic-bezier(0.23, 1, 0.32, 1) 0.00s both;
+  animation: cardEnter 650ms cubic-bezier(0.33, 1, 0.68, 1) 0.00s both;
 }
 @keyframes cardEnter {
-  from { opacity: 0; transform: translateY(5px) scale(0.985); }
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes cardEnterFade {
@@ -19,40 +19,49 @@
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-plate { animation: cardEnterFade 180ms ease both; transform: none; }
+  .hero-plate { animation: cardEnterFade 260ms ease both; transform: none; }
 }
-    .hero-right { animation-delay: 0.06s; }
+    .hero-right { animation-delay: 0.14s; }
+
+    .id-row {
+      animation: rowEnter 560ms cubic-bezier(0.33, 1, 0.68, 1) both;
+    }
+    .id-r0 { animation-delay: 0.18s; }
+    .id-r1 { animation-delay: 0.30s; }
+    .id-r2 { animation-delay: 0.42s; }
+    .id-r3 { animation-delay: 0.54s; }
+    .id-r4 { animation-delay: 0.66s; }
 
     .bio-row {
-      animation: rowEnter 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
+      animation: rowEnter 560ms cubic-bezier(0.33, 1, 0.68, 1) both;
     }
-    .bio-r0 { animation-delay: 0.10s; }
-    .bio-r1 { animation-delay: 0.14s; }
-    .bio-r2 { animation-delay: 0.18s; }
-    .bio-r3 { animation-delay: 0.22s; }
+    .bio-r0 { animation-delay: 0.26s; }
+    .bio-r1 { animation-delay: 0.38s; }
+    .bio-r2 { animation-delay: 0.50s; }
+    .bio-r3 { animation-delay: 0.62s; }
     @keyframes rowEnter {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .ram-in {
-      animation: ramBoot 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+      animation: ramBoot 380ms cubic-bezier(0.33, 1, 0.68, 1) both;
     }
     @keyframes ramBoot {
-      from { opacity: 0; transform: translateX(-4px); }
+      from { opacity: 0; transform: translateX(-6px); }
       to { opacity: 1; transform: translateX(0); }
     }
-    .ram-0 { animation-delay: 0.26s; }
-.ram-1 { animation-delay: 0.29s; }
-.ram-2 { animation-delay: 0.32s; }
-.ram-3 { animation-delay: 0.35s; }
-.ram-4 { animation-delay: 0.38s; }
-.ram-5 { animation-delay: 0.41s; }
-.ram-6 { animation-delay: 0.44s; }
-.ram-7 { animation-delay: 0.47s; }
-.ram-8 { animation-delay: 0.50s; }
-.ram-9 { animation-delay: 0.53s; }
-.ram-10 { animation-delay: 0.56s; }
+    .ram-0 { animation-delay: 0.64s; }
+.ram-1 { animation-delay: 0.69s; }
+.ram-2 { animation-delay: 0.74s; }
+.ram-3 { animation-delay: 0.79s; }
+.ram-4 { animation-delay: 0.84s; }
+.ram-5 { animation-delay: 0.89s; }
+.ram-6 { animation-delay: 0.94s; }
+.ram-7 { animation-delay: 0.99s; }
+.ram-8 { animation-delay: 1.04s; }
+.ram-9 { animation-delay: 1.09s; }
+.ram-10 { animation-delay: 1.14s; }
 
     .pulse { animation: netPulse 3.6s ease-in-out infinite; }
     @keyframes netPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
@@ -66,7 +75,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .bio-row, .ram-in { animation: cardEnterFade 180ms ease both; transform: none; }
+      .id-row, .bio-row, .ram-in { animation: cardEnterFade 260ms ease both; transform: none; }
       .pulse { animation: none !important; opacity: 1 !important; }
       .glitch-edge { animation: none !important; transform: translate(2.5px, 1.5px) !important; opacity: 0.4 !important; }
     }
@@ -90,34 +99,44 @@
   </text>
   <line x1="20" y1="34" x2="308" y2="34" stroke="#0a0a0e" stroke-width="1" opacity="0.25"/>
 
-  <!-- Slanted YSFW Logotype + Rare Cyan Glitch Edge -->
-  <g transform="translate(24, 52) skewX(-8)">
-    <path class="glitch-edge" d="M 0 0 L 14 0 L 25 22 L 36 0 L 50 0 L 31 33 L 31 54 L 19 54 L 19 33 Z M 68 0 L 112 0 L 108 11 L 73 11 L 73 21.5 L 105 21.5 L 112 28.5 L 112 47 L 105 54 L 60 54 L 64 43 L 100 43 L 100 32.5 L 68 32.5 L 61 25.5 L 61 7 Z M 131 0 L 173 0 L 167 11 L 137 11 L 137 22 L 163 22 L 157 33 L 137 33 L 137 54 L 125 54 L 125 6 Z M 184 0 L 197 0 L 205 36 L 214 13 L 225 13 L 234 36 L 242 0 L 255 0 L 241 54 L 229 54 L 219.5 30 L 210 54 L 198 54 Z" fill="#18d8e8"/>
-    <path d="M 0 0 L 14 0 L 25 22 L 36 0 L 50 0 L 31 33 L 31 54 L 19 54 L 19 33 Z M 68 0 L 112 0 L 108 11 L 73 11 L 73 21.5 L 105 21.5 L 112 28.5 L 112 47 L 105 54 L 60 54 L 64 43 L 100 43 L 100 32.5 L 68 32.5 L 61 25.5 L 61 7 Z M 131 0 L 173 0 L 167 11 L 137 11 L 137 22 L 163 22 L 157 33 L 137 33 L 137 54 L 125 54 L 125 6 Z M 184 0 L 197 0 L 205 36 L 214 13 L 225 13 L 234 36 L 242 0 L 255 0 L 241 54 L 229 54 L 219.5 30 L 210 54 L 198 54 Z" fill="#0a0a0e"/>
+  <!-- Slanted YSFW Logotype + Rare Cyan Glitch Edge (outer group keeps SVG skew/translate intact) -->
+  <g class="id-row id-r0">
+    <g transform="translate(24, 52) skewX(-8)">
+      <path class="glitch-edge" d="M 0 0 L 14 0 L 25 22 L 36 0 L 50 0 L 31 33 L 31 54 L 19 54 L 19 33 Z M 68 0 L 112 0 L 108 11 L 73 11 L 73 21.5 L 105 21.5 L 112 28.5 L 112 47 L 105 54 L 60 54 L 64 43 L 100 43 L 100 32.5 L 68 32.5 L 61 25.5 L 61 7 Z M 131 0 L 173 0 L 167 11 L 137 11 L 137 22 L 163 22 L 157 33 L 137 33 L 137 54 L 125 54 L 125 6 Z M 184 0 L 197 0 L 205 36 L 214 13 L 225 13 L 234 36 L 242 0 L 255 0 L 241 54 L 229 54 L 219.5 30 L 210 54 L 198 54 Z" fill="#18d8e8"/>
+      <path d="M 0 0 L 14 0 L 25 22 L 36 0 L 50 0 L 31 33 L 31 54 L 19 54 L 19 33 Z M 68 0 L 112 0 L 108 11 L 73 11 L 73 21.5 L 105 21.5 L 112 28.5 L 112 47 L 105 54 L 60 54 L 64 43 L 100 43 L 100 32.5 L 68 32.5 L 61 25.5 L 61 7 Z M 131 0 L 173 0 L 167 11 L 137 11 L 137 22 L 163 22 L 157 33 L 137 33 L 137 54 L 125 54 L 125 6 Z M 184 0 L 197 0 L 205 36 L 214 13 L 225 13 L 234 36 L 242 0 L 255 0 L 241 54 L 229 54 L 219.5 30 L 210 54 L 198 54 Z" fill="#0a0a0e"/>
+    </g>
   </g>
 
-  <rect x="20" y="124" width="28" height="4" fill="#f43f5e"/>
-  <text x="56" y="131" class="sans" font-size="16" font-weight="800" letter-spacing="2" fill="#0a0a0e">
-    YOUSEF WALID
-  </text>
-  <text x="20" y="151" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.4" fill="#242108">
-    CSE STUDENT @ FOE · ALEXANDRIA
-  </text>
+  <g class="id-row id-r1">
+    <rect x="20" y="124" width="28" height="4" fill="#f43f5e"/>
+    <text x="56" y="131" class="sans" font-size="16" font-weight="800" letter-spacing="2" fill="#0a0a0e">
+      YOUSEF WALID
+    </text>
+  </g>
+  <g class="id-row id-r2">
+    <text x="20" y="151" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.4" fill="#242108">
+      CSE STUDENT @ FOE · ALEXANDRIA
+    </text>
+  </g>
 
   <!-- Official ECPC Finalist Rank Stamp -->
-  <path d="M 20 161 L 154 161 L 154 177 L 148 183 L 20 183 Z" fill="#0a0a0e"/>
-  <rect x="20" y="161" width="3.5" height="22" fill="#f43f5e"/>
-  <polygon points="33,168.5 36.5,172 33,175.5 29.5,172" fill="#fcee0a"/>
-  <text x="43" y="175.5" class="mono" font-size="9.5" font-weight="800" letter-spacing="1.2" fill="#fcee0a">
-    ECPC FINALIST
-  </text>
+  <g class="id-row id-r3">
+    <path d="M 20 161 L 154 161 L 154 177 L 148 183 L 20 183 Z" fill="#0a0a0e"/>
+    <rect x="20" y="161" width="3.5" height="22" fill="#f43f5e"/>
+    <polygon points="33,168.5 36.5,172 33,175.5 29.5,172" fill="#fcee0a"/>
+    <text x="43" y="175.5" class="mono" font-size="9.5" font-weight="800" letter-spacing="1.2" fill="#fcee0a">
+      ECPC FINALIST
+    </text>
+  </g>
 
-  <line x1="20" y1="193" x2="300" y2="193" stroke="#0a0a0e" stroke-width="1" opacity="0.25"/>
-  <rect x="20" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="23" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="25" y="201" width="3" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="30" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="32" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="34" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="38" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="40" y="201" width="3" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="45" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="48" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="50" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="53" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="56" y="201" width="3" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="61" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="63" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="66" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="68" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="70" y="201" width="3" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="75" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="77" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/>
-  <text x="20" y="235" class="mono" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#242108">
-    VER 20.77 // FULL-STACK · SYSTEMS
-  </text>
-  <text x="288" y="218" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#0a0a0e">@ysfw</text>
+  <g class="id-row id-r4">
+    <line x1="20" y1="193" x2="300" y2="193" stroke="#0a0a0e" stroke-width="1" opacity="0.25"/>
+    <rect x="20" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="23" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="25" y="201" width="3" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="30" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="32" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="34" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="38" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="40" y="201" width="3" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="45" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="48" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="50" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="53" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="56" y="201" width="3" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="61" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="63" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="66" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="68" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="70" y="201" width="3" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="75" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="77" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/>
+    <text x="20" y="235" class="mono" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#242108">
+      VER 20.77 // FULL-STACK · SYSTEMS
+    </text>
+    <text x="288" y="218" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#0a0a0e">@ysfw</text>
+  </g>
   </g>
 
   <!-- RIGHT PLATE: Matte Obsidian Bio Dossier + Yellow Tab + Crimson Tactical Accents -->

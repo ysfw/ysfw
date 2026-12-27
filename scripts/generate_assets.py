@@ -9,7 +9,7 @@ from cp_theme import (
     BORDER_RED,
     BORDER_SUBTLE,
     CYAN,
-    EASE_OUT_QUINT,
+    EASE_OUT_CUBIC,
     RED,
     RED_BARCODE,
     RED_DARK,
@@ -96,7 +96,7 @@ def build_hero() -> str:
             f'<polygon{cls_attr} points="{rx + 3},213 {rx + 14},213 {rx + 11},221 {rx},221" fill="{fill}"/>'
         )
         if i < 11:
-            ram_delays.append(f".ram-{i} {{ animation-delay: {0.26 + i * 0.03:.2f}s; }}")
+            ram_delays.append(f".ram-{i} {{ animation-delay: {0.64 + i * 0.05:.2f}s; }}")
 
     defs = f"""
     {scanline_defs("heroScan", 0.024)}
@@ -106,26 +106,35 @@ def build_hero() -> str:
     """
 
     style = f"""
-    {card_enter_css(".hero-plate", delay_s=0.0, duration_ms=260, offset_y=5)}
-    .hero-right {{ animation-delay: 0.06s; }}
+    {card_enter_css(".hero-plate", delay_s=0.0, duration_ms=650, offset_y=6)}
+    .hero-right {{ animation-delay: 0.14s; }}
+
+    .id-row {{
+      animation: rowEnter 560ms {EASE_OUT_CUBIC} both;
+    }}
+    .id-r0 {{ animation-delay: 0.18s; }}
+    .id-r1 {{ animation-delay: 0.30s; }}
+    .id-r2 {{ animation-delay: 0.42s; }}
+    .id-r3 {{ animation-delay: 0.54s; }}
+    .id-r4 {{ animation-delay: 0.66s; }}
 
     .bio-row {{
-      animation: rowEnter 280ms {EASE_OUT_QUINT} both;
+      animation: rowEnter 560ms {EASE_OUT_CUBIC} both;
     }}
-    .bio-r0 {{ animation-delay: 0.10s; }}
-    .bio-r1 {{ animation-delay: 0.14s; }}
-    .bio-r2 {{ animation-delay: 0.18s; }}
-    .bio-r3 {{ animation-delay: 0.22s; }}
+    .bio-r0 {{ animation-delay: 0.26s; }}
+    .bio-r1 {{ animation-delay: 0.38s; }}
+    .bio-r2 {{ animation-delay: 0.50s; }}
+    .bio-r3 {{ animation-delay: 0.62s; }}
     @keyframes rowEnter {{
-      from {{ opacity: 0; transform: translateY(6px); }}
+      from {{ opacity: 0; transform: translateY(8px); }}
       to {{ opacity: 1; transform: translateY(0); }}
     }}
 
     .ram-in {{
-      animation: ramBoot 240ms {EASE_OUT_QUINT} both;
+      animation: ramBoot 380ms {EASE_OUT_CUBIC} both;
     }}
     @keyframes ramBoot {{
-      from {{ opacity: 0; transform: translateX(-4px); }}
+      from {{ opacity: 0; transform: translateX(-6px); }}
       to {{ opacity: 1; transform: translateX(0); }}
     }}
     {chr(10).join(ram_delays)}
@@ -142,7 +151,7 @@ def build_hero() -> str:
     }}
 
     @media (prefers-reduced-motion: reduce) {{
-      .bio-row, .ram-in {{ animation: cardEnterFade 180ms ease both; transform: none; }}
+      .id-row, .bio-row, .ram-in {{ animation: cardEnterFade 260ms ease both; transform: none; }}
       .pulse {{ animation: none !important; opacity: 1 !important; }}
       .glitch-edge {{ animation: none !important; transform: translate(2.5px, 1.5px) !important; opacity: 0.4 !important; }}
     }}
@@ -158,34 +167,44 @@ def build_hero() -> str:
   </text>
   <line x1="20" y1="34" x2="308" y2="34" stroke="{TEXT_DARK}" stroke-width="1" opacity="0.25"/>
 
-  <!-- Slanted YSFW Logotype + Rare Cyan Glitch Edge -->
-  <g transform="translate(24, 52) skewX(-8)">
-    <path class="glitch-edge" d="{ysfw_path}" fill="{CYAN}"/>
-    <path d="{ysfw_path}" fill="{TEXT_DARK}"/>
+  <!-- Slanted YSFW Logotype + Rare Cyan Glitch Edge (outer group keeps SVG skew/translate intact) -->
+  <g class="id-row id-r0">
+    <g transform="translate(24, 52) skewX(-8)">
+      <path class="glitch-edge" d="{ysfw_path}" fill="{CYAN}"/>
+      <path d="{ysfw_path}" fill="{TEXT_DARK}"/>
+    </g>
   </g>
 
-  <rect x="20" y="124" width="28" height="4" fill="{RED}"/>
-  <text x="56" y="131" class="sans" font-size="16" font-weight="800" letter-spacing="2" fill="{TEXT_DARK}">
-    YOUSEF WALID
-  </text>
-  <text x="20" y="151" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.4" fill="{TEXT_DARK_SUB}">
-    CSE STUDENT @ FOE · ALEXANDRIA
-  </text>
+  <g class="id-row id-r1">
+    <rect x="20" y="124" width="28" height="4" fill="{RED}"/>
+    <text x="56" y="131" class="sans" font-size="16" font-weight="800" letter-spacing="2" fill="{TEXT_DARK}">
+      YOUSEF WALID
+    </text>
+  </g>
+  <g class="id-row id-r2">
+    <text x="20" y="151" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.4" fill="{TEXT_DARK_SUB}">
+      CSE STUDENT @ FOE · ALEXANDRIA
+    </text>
+  </g>
 
   <!-- Official ECPC Finalist Rank Stamp -->
-  <path d="{chamfer(20, 161, 134, 22, cut=6, corners=('br',))}" fill="{TEXT_DARK}"/>
-  <rect x="20" y="161" width="3.5" height="22" fill="{RED}"/>
-  <polygon points="33,168.5 36.5,172 33,175.5 29.5,172" fill="{YELLOW}"/>
-  <text x="43" y="175.5" class="mono" font-size="9.5" font-weight="800" letter-spacing="1.2" fill="{YELLOW}">
-    ECPC FINALIST
-  </text>
+  <g class="id-row id-r3">
+    <path d="{chamfer(20, 161, 134, 22, cut=6, corners=('br',))}" fill="{TEXT_DARK}"/>
+    <rect x="20" y="161" width="3.5" height="22" fill="{RED}"/>
+    <polygon points="33,168.5 36.5,172 33,175.5 29.5,172" fill="{YELLOW}"/>
+    <text x="43" y="175.5" class="mono" font-size="9.5" font-weight="800" letter-spacing="1.2" fill="{YELLOW}">
+      ECPC FINALIST
+    </text>
+  </g>
 
-  <line x1="20" y1="193" x2="300" y2="193" stroke="{TEXT_DARK}" stroke-width="1" opacity="0.25"/>
-  {barcode_svg(20, 201, 22, color=TEXT_DARK, seed="YSFW")}
-  <text x="20" y="235" class="mono" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="{TEXT_DARK_SUB}">
-    VER 20.77 // FULL-STACK · SYSTEMS
-  </text>
-  <text x="288" y="218" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="{TEXT_DARK}">@ysfw</text>
+  <g class="id-row id-r4">
+    <line x1="20" y1="193" x2="300" y2="193" stroke="{TEXT_DARK}" stroke-width="1" opacity="0.25"/>
+    {barcode_svg(20, 201, 22, color=TEXT_DARK, seed="YSFW")}
+    <text x="20" y="235" class="mono" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="{TEXT_DARK_SUB}">
+      VER 20.77 // FULL-STACK · SYSTEMS
+    </text>
+    <text x="288" y="218" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="{TEXT_DARK}">@ysfw</text>
+  </g>
   </g>
 
   <!-- RIGHT PLATE: Matte Obsidian Bio Dossier + Yellow Tab + Crimson Tactical Accents -->
@@ -238,7 +257,7 @@ def build_cyberware() -> str:
         sx = 286 + c * (col_w + gap_x)
         sy = 58 + r * (slot_h + gap_y)
         lang_slots.append(
-            f'<g class="slot-in" style="animation-delay: {0.10 + idx * 0.025:.3f}s;">'
+            f'<g class="slot-in" style="animation-delay: {0.20 + idx * 0.055:.3f}s;">'
             f'<path d="{chamfer(sx, sy, col_w, slot_h, cut=6, corners=("br",))}" '
             f'fill="{SURFACE_SLOT}" stroke="{BORDER_QUIET}" stroke-width="1"/>'
             f'<rect x="{sx}" y="{sy + 6}" width="2.5" height="{slot_h - 12}" fill="{YELLOW}"/>'
@@ -259,7 +278,7 @@ def build_cyberware() -> str:
         sx = 286 + idx * (fw_w + fw_gap)
         sy = 212
         fw_slots.append(
-            f'<g class="slot-in" style="animation-delay: {0.22 + idx * 0.03:.3f}s;">'
+            f'<g class="slot-in" style="animation-delay: {0.54 + idx * 0.065:.3f}s;">'
             f'<path d="{chamfer(sx, sy, fw_w, fw_h, cut=7, corners=("br",))}" '
             f'fill="{SURFACE_SLOT}" stroke="{BORDER_QUIET}" stroke-width="1"/>'
             f'<rect x="{sx:g}" y="{sy}" width="28" height="2" fill="{YELLOW}"/>'
@@ -280,7 +299,7 @@ def build_cyberware() -> str:
     for idx, (name, tag) in enumerate(dbs):
         dy = 164 + idx * 37
         db_slots.append(
-            f'<g class="slot-in" style="animation-delay: {0.14 + idx * 0.04:.3f}s;">'
+            f'<g class="slot-in" style="animation-delay: {0.28 + idx * 0.08:.3f}s;">'
             f'<path d="{chamfer(22, dy, 236, 31, cut=5, corners=("br",))}" fill="{SURFACE_SLOT}" stroke="{BORDER_QUIET}" stroke-width="1"/>'
             f'<rect x="22" y="{dy + 6}" width="2.5" height="19" fill="{YELLOW}"/>'
             f'<path d="{chamfer(30, dy + 3.5, 24, 24, cut=3.5, corners=("tl", "br"))}" fill="{SURFACE_DEEP}" stroke="{BORDER_SUBTLE}" stroke-width="0.9"/>'
@@ -291,13 +310,13 @@ def build_cyberware() -> str:
         )
 
     style = (
-        card_enter_css(".card-enter", delay_s=0.04, duration_ms=260, offset_y=5)
+        card_enter_css(".card-enter", delay_s=0.08, duration_ms=650, offset_y=6)
         + "\n"
         + card_enter_css(
             ".slot-in",
-            delay_s=0.10,
-            duration_ms=220,
-            offset_y=4,
+            delay_s=0.20,
+            duration_ms=520,
+            offset_y=6,
             start_scale=0.97,
             keyframe_name="slotEnter",
         )
@@ -372,7 +391,7 @@ PROJECTS = [
         "lang": "TypeScript",
         "icon": "EDOS",
         "tags": ["FULL-STACK", "LIVE MAPS"],
-        "delay": 0.04,
+        "delay": 0.08,
     },
     {
         "file": "p-agarly.svg",
@@ -384,7 +403,7 @@ PROJECTS = [
         "lang": "TypeScript",
         "icon": "Agarly",
         "tags": ["PLATFORM", "GEO-MAP"],
-        "delay": 0.08,
+        "delay": 0.16,
     },
     {
         "file": "p-pintos.svg",
@@ -396,7 +415,7 @@ PROJECTS = [
         "lang": "C / OS",
         "icon": "PintOS",
         "tags": ["KERNEL", "CSEX61"],
-        "delay": 0.12,
+        "delay": 0.24,
     },
     {
         "file": "p-db-suite.svg",
@@ -408,7 +427,7 @@ PROJECTS = [
         "lang": "Python",
         "icon": "DB-Suite",
         "tags": ["FLASK", "DATABASES"],
-        "delay": 0.16,
+        "delay": 0.32,
     },
     {
         "file": "p-sorto.svg",
@@ -420,7 +439,7 @@ PROJECTS = [
         "lang": "Java",
         "icon": "SortO",
         "tags": ["JAVAFX", "VISUALIZER"],
-        "delay": 0.20,
+        "delay": 0.40,
     },
     {
         "file": "p-chessy.svg",
@@ -432,7 +451,7 @@ PROJECTS = [
         "lang": "C++",
         "icon": "Chessy",
         "tags": ["ENGINE", "CLI · FEN"],
-        "delay": 0.24,
+        "delay": 0.48,
     },
     {
         "file": "p-sfg.svg",
@@ -444,7 +463,7 @@ PROJECTS = [
         "lang": "Java",
         "icon": "SFG",
         "tags": ["MASON GAIN", "GRAPHS"],
-        "delay": 0.28,
+        "delay": 0.56,
     },
     {
         "file": "p-dsa.svg",
@@ -456,14 +475,14 @@ PROJECTS = [
         "lang": "Jupyter / Python",
         "icon": "DSA",
         "tags": ["ALGORITHMS", "STRUCTURES"],
-        "delay": 0.32,
+        "delay": 0.64,
     },
 ]
 
 
 def build_gigs_header() -> str:
     w, h = 880, 28
-    style = card_enter_css(".card-enter", delay_s=0.06, duration_ms=240, offset_y=2)
+    style = card_enter_css(".card-enter", delay_s=0.10, duration_ms=620, offset_y=2)
     body = f"""
   <g class="card-enter">
   <polygon points="2,2 192,2 214,24 2,24" fill="{YELLOW}"/>
@@ -500,7 +519,7 @@ def build_project_card(proj: dict) -> str:
         )
         rx -= 7.0
 
-    style = card_enter_css(".gig-card", delay_s=delay, duration_ms=280, offset_y=5)
+    style = card_enter_css(".gig-card", delay_s=delay, duration_ms=650, offset_y=5)
 
     body = f"""
   <g class="gig-card">
@@ -554,7 +573,7 @@ REDACTED_PROJECTS = [
         "line1_suffix": " active.",
         "line2": "Repository encrypted pending public deployment.",
         "tags": ["CLASSIFIED", "IN DEV"],
-        "delay": 0.36,
+        "delay": 0.72,
     },
     {
         "file": "p-redacted-2.svg",
@@ -567,7 +586,7 @@ REDACTED_PROJECTS = [
         "line1_suffix": " locked.",
         "line2": "Source code restricted until official release.",
         "tags": ["REDACTED", "PRIVATE"],
-        "delay": 0.40,
+        "delay": 0.80,
     },
 ]
 
@@ -600,7 +619,7 @@ def build_redacted_card(item: dict) -> str:
     </clipPath>
     """
 
-    style = card_enter_css(".gig-card", delay_s=delay, duration_ms=280, offset_y=5)
+    style = card_enter_css(".gig-card", delay_s=delay, duration_ms=650, offset_y=5)
 
     bx = item["bar1_x"]
     bw = item["bar1_w"]
@@ -667,20 +686,20 @@ def build_redacted_card(item: dict) -> str:
 # ---------------------------------------------------------------------------
 CONTACTS = [
     (
-        "linkedin.svg", "LINKEDIN", "/in/yousefwalid", 0.18,
+        "linkedin.svg", "LINKEDIN", "/in/yousefwalid", 0.24,
         '<rect x="2" y="2" width="14" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>'
         '<circle cx="6.2" cy="6.2" r="1" fill="currentColor"/>'
         '<line x1="6.2" y1="8.8" x2="6.2" y2="13" stroke="currentColor" stroke-width="1.6"/>'
         '<path d="M 9.4 13 L 9.4 9.8 C 9.4 8.6 12.2 8.5 12.2 10 L 12.2 13" fill="none" stroke="currentColor" stroke-width="1.6"/>',
     ),
     (
-        "discord.svg", "DISCORD", "ysfw", 0.23,
+        "discord.svg", "DISCORD", "ysfw", 0.36,
         '<path d="M 3.8 5.5 C 6 4.2 12 4.2 14.2 5.5 L 15.8 12.5 C 13.8 14 11.8 14 11.2 13.1 L 10.5 12 C 9.6 12.3 8.4 12.3 7.5 12 L 6.8 13.1 C 6.2 14 4.2 14 2.2 12.5 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>'
         '<circle cx="6.8" cy="9.2" r="1.1" fill="currentColor"/>'
         '<circle cx="11.2" cy="9.2" r="1.1" fill="currentColor"/>',
     ),
     (
-        "email.svg", "EMAIL", "yousefwalid772@gmail.com", 0.28,
+        "email.svg", "EMAIL", "yousefwalid772@gmail.com", 0.48,
         '<rect x="1.8" y="3.5" width="14.4" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/>'
         '<path d="M 2.2 4.4 L 9 9.8 L 15.8 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
     ),
@@ -689,7 +708,7 @@ CONTACTS = [
 
 def build_contact(label: str, sub: str, icon: str, delay_s: float = 0.0) -> str:
     w, h = 285, 54
-    style = card_enter_css(".card-enter", delay_s=delay_s, duration_ms=260, offset_y=2)
+    style = card_enter_css(".card-enter", delay_s=delay_s, duration_ms=620, offset_y=2)
     body = f"""
   <g class="card-enter">
   <path d="{chamfer(2, 2, w - 4, h - 4, cut=10, corners=('br',))}"
@@ -713,7 +732,7 @@ def build_contact(label: str, sub: str, icon: str, delay_s: float = 0.0) -> str:
 def build_footer() -> str:
     w, h = 880, 64
     style = (
-        card_enter_css(".card-enter", delay_s=0.30, duration_ms=260, offset_y=2)
+        card_enter_css(".card-enter", delay_s=0.40, duration_ms=650, offset_y=2)
         + """
     .eof-cur { animation: curBlink 1.4s steps(2, start) infinite; }
     @keyframes curBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.12; } }

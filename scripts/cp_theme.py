@@ -63,6 +63,8 @@ FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sa
 FONT_MONO = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace"
 
 EASE_OUT_QUINT = "cubic-bezier(0.23, 1, 0.32, 1)"
+# Smoother ease-out (easings.net easeOutCubic) so card entrances settle visibly
+EASE_OUT_CUBIC = "cubic-bezier(0.33, 1, 0.68, 1)"
 
 
 def esc(val: object) -> str:
@@ -154,17 +156,18 @@ def scanline_defs(pattern_id: str = "hudScan", opacity: float = 0.025) -> str:
 def card_enter_css(
     selector: str = ".card-enter",
     delay_s: float = 0.0,
-    duration_ms: int = 260,
-    offset_y: float = 5,
+    duration_ms: int = 650,
+    offset_y: float = 6,
     start_scale: float = 0.985,
     keyframe_name: str = "cardEnter",
+    easing: str = EASE_OUT_CUBIC,
 ) -> str:
     """Shared entrance animation CSS for SVG cards with reduced-motion fade fallback."""
     return (
         f"{selector} {{\n"
         f"  transform-box: fill-box;\n"
         f"  transform-origin: center;\n"
-        f"  animation: {keyframe_name} {duration_ms}ms {EASE_OUT_QUINT} {delay_s:.2f}s both;\n"
+        f"  animation: {keyframe_name} {duration_ms}ms {easing} {delay_s:.2f}s both;\n"
         f"}}\n"
         f"@keyframes {keyframe_name} {{\n"
         f"  from {{ opacity: 0; transform: translateY({offset_y:g}px) scale({start_scale:g}); }}\n"
@@ -175,7 +178,7 @@ def card_enter_css(
         f"  to {{ opacity: 1; }}\n"
         f"}}\n"
         f"@media (prefers-reduced-motion: reduce) {{\n"
-        f"  {selector} {{ animation: {keyframe_name}Fade 180ms ease both; transform: none; }}\n"
+        f"  {selector} {{ animation: {keyframe_name}Fade 260ms ease both; transform: none; }}\n"
         f"}}"
     )
 

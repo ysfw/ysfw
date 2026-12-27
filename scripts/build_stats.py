@@ -242,7 +242,7 @@ def render_contrib_svg(gh: dict[str, Any]) -> str:
     """
 
     style = (
-        card_enter_css(".card-enter", delay_s=0.08, duration_ms=260, offset_y=5)
+        card_enter_css(".card-enter", delay_s=0.12, duration_ms=680, offset_y=5)
         + """
     .breach-beam { animation: breachScan 11s linear infinite; }
     @keyframes breachScan {
@@ -311,7 +311,7 @@ def render_codeforces_svg(cf: dict[str, Any]) -> str:
             f'<text x="{tx + 13}" y="89" class="num" font-size="21" font-weight="700" fill="{col}">{esc(val)}</text>'
         )
 
-    style = card_enter_css(".card-enter", delay_s=0.14, duration_ms=260, offset_y=4)
+    style = card_enter_css(".card-enter", delay_s=0.24, duration_ms=680, offset_y=4)
 
     body = f"""
   <g class="card-enter">
@@ -360,7 +360,7 @@ def render_leetcode_svg(lc: dict[str, Any]) -> str:
 
     rank_str = f'RANK #{lc["ranking"]:,}' if isinstance(lc["ranking"], int) and lc["ranking"] > 0 else "U/YSFW"
 
-    style = card_enter_css(".card-enter", delay_s=0.20, duration_ms=260, offset_y=4)
+    style = card_enter_css(".card-enter", delay_s=0.36, duration_ms=680, offset_y=4)
 
     body = f"""
   <g class="card-enter">
