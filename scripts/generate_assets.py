@@ -652,6 +652,8 @@ REDACTED_PROJECTS = [
         "code": "GIG-16",
         "clearance": "CLEARANCE // BLACKWALL",
         "icon": "REDACTED_2",
+        "owner": "ACM-Alexandria",
+        "slug_bar_x": 122,
         "line1_prefix": "Stealth system — ",
         "bar1_x": 120,
         "bar1_w": 158,
@@ -745,8 +747,8 @@ def build_redacted_card(item: dict) -> str:
 
     <!-- Footer Slug Redacted + Tags -->
     <rect x="16" y="109" width="5" height="5" fill="{RED}"/>
-    <text x="27" y="115.5" class="mono" font-size="9" letter-spacing="0.8" fill="{TEXT_MUTED}">ysfw/</text>
-    <rect x="59" y="108" width="56" height="8" fill="{BORDER_QUIET}"/>
+    <text x="27" y="115.5" class="mono" font-size="9" letter-spacing="0.8" fill="{TEXT_MUTED}">{esc(item.get("owner", "ysfw"))}/</text>
+    <rect x="{item.get('slug_bar_x', 59)}" y="108" width="56" height="8" fill="{BORDER_QUIET}"/>
     {''.join(tag_svg)}
   </g>
     """
