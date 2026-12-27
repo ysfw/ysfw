@@ -10,7 +10,9 @@
 <a href="https://github.com/ysfw/PintOS"><img src="./assets/p-pintos.svg" width="49.3%" alt="PintOS — Operating system kernel implementation for CSEx61" /></a>&nbsp;<a href="https://github.com/ysfw/DB-Suite"><img src="./assets/p-db-suite.svg" width="49.3%" alt="DB-Suite — Flask ER diagram and relational algebra toolkit" /></a>
 <a href="https://github.com/ysfw/SortO"><img src="./assets/p-sorto.svg" width="49.3%" alt="SortO — JavaFX sorting algorithm visualizer" /></a>&nbsp;<a href="https://github.com/ysfw/Chessy"><img src="./assets/p-chessy.svg" width="49.3%" alt="Chessy — C++ CLI chess engine with FEN support" /></a>
 <a href="https://github.com/ysfw/SFG"><img src="./assets/p-sfg.svg" width="49.3%" alt="SFG — JavaFX Signal Flow Graph solver using Mason's Gain Formula" /></a>&nbsp;<a href="https://github.com/ysfw/DSA"><img src="./assets/p-dsa.svg" width="49.3%" alt="DSA — Data Structures & Algorithms lab suite and implementations" /></a>
-<img src="./assets/p-redacted-1.svg" width="49.3%" alt="GIG-09 — Redacted Private Project (In Development)" />&nbsp;<img src="./assets/p-redacted-2.svg" width="49.3%" alt="GIG-10 — Redacted Private Project (Classified)" />
+<a href="https://github.com/ysfw/Jaryn"><img src="./assets/p-jaryn.svg" width="49.3%" alt="Jaryn — Full-stack web email application focused on design patterns" /></a>&nbsp;<a href="https://github.com/ysfw/Hide-and-Seek"><img src="./assets/p-hide-and-seek.svg" width="49.3%" alt="Hide &amp; Seek — Game theory, probability, and linear programming AI game" /></a>
+<a href="https://github.com/ysfw/Connect-4"><img src="./assets/p-connect-4.svg" width="49.3%" alt="Connect-4 — 3D Alpha-Beta Minimax AI with live search-tree inspector" /></a>&nbsp;<a href="https://github.com/ysfw/Handy"><img src="./assets/p-handy.svg" width="49.3%" alt="Handy — Trust-first home-services marketplace platform" /></a>
+<img src="./assets/p-redacted-1.svg" width="49.3%" alt="GIG-13 — Redacted Private Project (In Development)" />&nbsp;<img src="./assets/p-redacted-2.svg" width="49.3%" alt="GIG-14 — Redacted Private Project (Classified)" />
 
 <br />
 

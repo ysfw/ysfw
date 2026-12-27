@@ -32,7 +32,7 @@
     02 // GIGS
   </text>
   <text x="862" y="16.5" text-anchor="end" class="mono" font-size="9.5" letter-spacing="1.2" fill="#8c92a6">
-    DEPLOYED PROJECTS · <tspan fill="#e3d622">08 PUBLIC</tspan> · <tspan fill="#f43f5e">02 REDACTED</tspan>
+    DEPLOYED PROJECTS · <tspan fill="#e3d622">12 PUBLIC</tspan> · <tspan fill="#f43f5e">02 REDACTED</tspan>
   </text>
   <rect x="862" y="23" width="16" height="2" fill="#f43f5e"/>
   </g>

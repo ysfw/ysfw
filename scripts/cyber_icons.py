@@ -1,4 +1,4 @@
-"""18 Cyberpunk 2077 tech icons (including MySQL) + 8 project emblems on a 24x24 grid.
+"""18 Cyberpunk 2077 tech icons (including MySQL) + 12 project emblems on a 24x24 grid.
 
 Strictly uses the 3-color Cyberpunk 2077 triad: Yellow, Crimson, Cyan + neutral monochrome.
 """
@@ -188,7 +188,7 @@ CYBER_ICONS: dict[str, str] = {
 }
 
 # ---------------------------------------------------------------------------
-# 8 Bespoke Cyberpunk 2077 Project Emblems (Strict Triad)
+# 12 Bespoke Cyberpunk 2077 Project Emblems (Strict Triad)
 # ---------------------------------------------------------------------------
 PROJECT_ICONS: dict[str, str] = {
     "EDOS": (
@@ -264,6 +264,51 @@ PROJECT_ICONS: dict[str, str] = {
         f'<rect x="2.6" y="17.2" width="3.4" height="3.4" fill="{TEXT_MAIN}"/>'
         f'<rect x="7.8" y="17.2" width="3.4" height="3.4" fill="{CYAN}"/>'
         f'<rect x="18" y="17.2" width="3.4" height="3.4" fill="{YELLOW}"/>'
+    ),
+
+    "Jaryn": (
+        # Chamfered mail envelope with angular yellow flap + crimson alert node
+        f'<polygon points="3,5.5 21,5.5 21,17.2 18.2,20 3,20" '
+        f'fill="{CYAN_DARK}" stroke="{CYAN}" stroke-width="1.4" stroke-linejoin="miter"/>'
+        f'<path d="M 3.5 6.2 L 12 13 L 20.5 6.2" fill="none" stroke="{YELLOW}" stroke-width="1.6" stroke-linejoin="miter"/>'
+        f'<line x1="3.8" y1="19" x2="9.2" y2="12.8" stroke="{CYAN}" stroke-width="1.1" opacity="0.65"/>'
+        f'<line x1="20" y1="18.2" x2="14.8" y2="12.8" stroke="{CYAN}" stroke-width="1.1" opacity="0.65"/>'
+        f'<polygon points="18.8,2.6 21.8,5.6 18.8,8.6 15.8,5.6" fill="{RED}" stroke="{SURFACE_DEEP}" stroke-width="0.7"/>'
+    ),
+    "Hide-and-Seek": (
+        # Stealth reticle + diagonal radar sweep wedge + locked target diamond
+        f'<polygon points="8,2.5 16,2.5 21.5,8 21.5,16 16,21.5 8,21.5 2.5,16 2.5,8" '
+        f'fill="{CYAN_DARK}" stroke="{CYAN}" stroke-width="1.25" stroke-dasharray="7 3"/>'
+        f'<polygon points="12,12 18.5,5.5 20.5,10" fill="{YELLOW}" opacity="0.35"/>'
+        f'<line x1="12" y1="12" x2="18.6" y2="5.4" stroke="{YELLOW}" stroke-width="1.4" stroke-linecap="square"/>'
+        f'<path d="M 12 2.2 V 6 M 12 18 V 21.8 M 2.2 12 H 6 M 18 12 H 21.8" stroke="{RED}" stroke-width="1.4" stroke-linecap="square"/>'
+        f'<polygon points="12,9 15,12 12,15 9,12" fill="{RED}" stroke="{YELLOW}" stroke-width="0.8"/>'
+    ),
+    "Connect-4": (
+        # Chamfered game grid with glowing diagonal 4-in-a-row win vector
+        f'<polygon points="2.5,4 21.5,4 21.5,18.2 19.2,20.5 2.5,20.5" '
+        f'fill="{CYAN_DARK}" stroke="{CYAN}" stroke-width="1.35" stroke-linejoin="miter"/>'
+        f'<circle cx="6.2" cy="16.4" r="1.75" fill="{YELLOW}"/>'
+        f'<circle cx="10.1" cy="13.2" r="1.75" fill="{YELLOW}"/>'
+        f'<circle cx="14" cy="10" r="1.75" fill="{YELLOW}"/>'
+        f'<circle cx="17.9" cy="6.8" r="1.75" fill="{YELLOW}"/>'
+        f'<circle cx="10.1" cy="16.4" r="1.6" fill="{RED}"/>'
+        f'<circle cx="14" cy="13.2" r="1.6" fill="{RED}"/>'
+        f'<circle cx="14" cy="16.4" r="1.6" fill="{SURFACE_DEEP}" stroke="{CYAN}" stroke-width="0.8" opacity="0.7"/>'
+        f'<circle cx="17.9" cy="16.4" r="1.6" fill="{RED}"/>'
+        f'<circle cx="6.2" cy="10" r="1.5" fill="{SURFACE_DEEP}" stroke="{CYAN}" stroke-width="0.7" opacity="0.55"/>'
+        f'<circle cx="10.1" cy="6.8" r="1.5" fill="{SURFACE_DEEP}" stroke="{CYAN}" stroke-width="0.7" opacity="0.55"/>'
+        f'<line x1="6.2" y1="16.4" x2="17.9" y2="6.8" stroke="{YELLOW}" stroke-width="1.1" opacity="0.85"/>'
+    ),
+    "Handy": (
+        # Angular house chevron framing a slanted cyber-wrench + crimson verification bar
+        f'<path d="M 3 10.5 L 12 3 L 21 10.5" fill="none" stroke="{CYAN}" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>'
+        f'<polygon points="5.5,11 18.5,11 18.5,19 16.5,21 5.5,21" '
+        f'fill="{RED_DARK}" stroke="{RED}" stroke-width="1.25" stroke-linejoin="miter"/>'
+        f'<path d="M 9.2 18.8 L 13.8 14.2 M 13.2 12.6 L 15.6 12.6 L 16.2 13.8 L 14.8 15.2 L 13.6 14.6 Z" '
+        f'fill="{YELLOW}" stroke="{YELLOW}" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>'
+        f'<rect x="7.4" y="17.2" width="2.4" height="2.4" fill="{YELLOW}"/>'
+        f'<rect x="10.8" y="2.2" width="2.4" height="2.4" fill="{RED}"/>'
     ),
 
     # Redacted Gig 09 — Encrypted NetWatch ICE Padlock
