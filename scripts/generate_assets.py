@@ -28,6 +28,7 @@ from cp_theme import (
     YELLOW_DIM,
     YELLOW_SOFT,
     barcode_svg,
+    card_enter_css,
     chamfer,
     esc,
     hazard_stripes,
@@ -105,13 +106,16 @@ def build_hero() -> str:
     """
 
     style = f"""
+    {card_enter_css(".hero-plate", delay_s=0.0, duration_ms=260, offset_y=5)}
+    .hero-right {{ animation-delay: 0.06s; }}
+
     .bio-row {{
-      animation: rowEnter 320ms {EASE_OUT_QUINT} both;
+      animation: rowEnter 280ms {EASE_OUT_QUINT} both;
     }}
-    .bio-r0 {{ animation-delay: 40ms; }}
-    .bio-r1 {{ animation-delay: 85ms; }}
-    .bio-r2 {{ animation-delay: 130ms; }}
-    .bio-r3 {{ animation-delay: 175ms; }}
+    .bio-r0 {{ animation-delay: 0.10s; }}
+    .bio-r1 {{ animation-delay: 0.14s; }}
+    .bio-r2 {{ animation-delay: 0.18s; }}
+    .bio-r3 {{ animation-delay: 0.22s; }}
     @keyframes rowEnter {{
       from {{ opacity: 0; transform: translateY(6px); }}
       to {{ opacity: 1; transform: translateY(0); }}
@@ -138,13 +142,15 @@ def build_hero() -> str:
     }}
 
     @media (prefers-reduced-motion: reduce) {{
-      .bio-row, .ram-in, .pulse {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
+      .bio-row, .ram-in {{ animation: cardEnterFade 180ms ease both; transform: none; }}
+      .pulse {{ animation: none !important; opacity: 1 !important; }}
       .glitch-edge {{ animation: none !important; transform: translate(2.5px, 1.5px) !important; opacity: 0.4 !important; }}
     }}
     """
 
     body = f"""
   <!-- LEFT PLATE: Solid Cyber Yellow Identity Slab -->
+  <g class="hero-plate">
   <path d="{chamfer(2, 2, 326, 244, cut=24, corners=('br',))}" fill="{YELLOW}"/>
   <rect x="20" y="18" width="8" height="8" fill="{RED}"/>
   <text x="34" y="25.5" class="mono" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="{TEXT_DARK}">
@@ -180,8 +186,10 @@ def build_hero() -> str:
     VER 20.77 // FULL-STACK · SYSTEMS
   </text>
   <text x="288" y="218" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="{TEXT_DARK}">@ysfw</text>
+  </g>
 
   <!-- RIGHT PLATE: Matte Obsidian Bio Dossier + Yellow Tab + Crimson Tactical Accents -->
+  <g class="hero-plate hero-right">
   <path d="{tabbed_panel_path(340, 2, 538, 244, tab_w=172, tab_h=22, cut=16)}"
         fill="{SURFACE}" stroke="{BORDER_QUIET}" stroke-width="1.2"/>
   <g clip-path="url(#rightClip)">
@@ -208,6 +216,7 @@ def build_hero() -> str:
   <text x="854" y="220" text-anchor="end" class="mono" font-size="9.5" letter-spacing="1.1" fill="{TEXT_MUTED}">
     RAM <tspan fill="{RED}" font-weight="700">11/14</tspan> · ALEXANDRIA, EG
   </text>
+  </g>
     """
     return svg_wrap(w, h, body, "YSFW // Yousef Walid Cyberpunk 2077 Merc Dossier", defs=defs, style=style)
 
@@ -229,6 +238,7 @@ def build_cyberware() -> str:
         sx = 286 + c * (col_w + gap_x)
         sy = 58 + r * (slot_h + gap_y)
         lang_slots.append(
+            f'<g class="slot-in" style="animation-delay: {0.10 + idx * 0.025:.3f}s;">'
             f'<path d="{chamfer(sx, sy, col_w, slot_h, cut=6, corners=("br",))}" '
             f'fill="{SURFACE_SLOT}" stroke="{BORDER_QUIET}" stroke-width="1"/>'
             f'<rect x="{sx}" y="{sy + 6}" width="2.5" height="{slot_h - 12}" fill="{YELLOW}"/>'
@@ -237,6 +247,7 @@ def build_cyberware() -> str:
             + render_cyber_icon(name, sx + 11, sy + 7.5, size=20)
             + f'<text x="{sx + 42}" y="{sy + 21.5}" class="mono" font-size="11.5" font-weight="600" fill="{TEXT_MAIN}">{esc(name)}</text>'
             + f'<text x="{sx + col_w - 10}" y="{sy + 21}" text-anchor="end" class="mono" font-size="8.5" font-weight="700" fill="{RED}">0{idx + 1}</text>'
+            + "</g>"
         )
 
     frameworks = ["Angular", "Spring", "Git", "Postman", "Figma"]
@@ -248,6 +259,7 @@ def build_cyberware() -> str:
         sx = 286 + idx * (fw_w + fw_gap)
         sy = 212
         fw_slots.append(
+            f'<g class="slot-in" style="animation-delay: {0.22 + idx * 0.03:.3f}s;">'
             f'<path d="{chamfer(sx, sy, fw_w, fw_h, cut=7, corners=("br",))}" '
             f'fill="{SURFACE_SLOT}" stroke="{BORDER_QUIET}" stroke-width="1"/>'
             f'<rect x="{sx:g}" y="{sy}" width="28" height="2" fill="{YELLOW}"/>'
@@ -256,6 +268,7 @@ def build_cyberware() -> str:
             f'fill="{SURFACE_DEEP}" stroke="{BORDER_SUBTLE}" stroke-width="0.9"/>'
             + render_cyber_icon(name, sx + 41.5, sy + 11.5, size=23)
             + f'<text x="{sx + fw_w / 2:g}" y="{sy + 52}" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="{TEXT_MAIN}">{esc(name)}</text>'
+            + "</g>"
         )
 
     dbs = [
@@ -267,28 +280,31 @@ def build_cyberware() -> str:
     for idx, (name, tag) in enumerate(dbs):
         dy = 164 + idx * 37
         db_slots.append(
+            f'<g class="slot-in" style="animation-delay: {0.14 + idx * 0.04:.3f}s;">'
             f'<path d="{chamfer(22, dy, 236, 31, cut=5, corners=("br",))}" fill="{SURFACE_SLOT}" stroke="{BORDER_QUIET}" stroke-width="1"/>'
             f'<rect x="22" y="{dy + 6}" width="2.5" height="19" fill="{YELLOW}"/>'
             f'<path d="{chamfer(30, dy + 3.5, 24, 24, cut=3.5, corners=("tl", "br"))}" fill="{SURFACE_DEEP}" stroke="{BORDER_SUBTLE}" stroke-width="0.9"/>'
             + render_cyber_icon(name, 32.5, dy + 6, size=19)
             + f'<text x="63" y="{dy + 19.5}" class="mono" font-size="11.2" font-weight="600" fill="{TEXT_MAIN}">{esc(name)}</text>'
             + f'<text x="246" y="{dy + 19}" text-anchor="end" class="mono" font-size="8.5" font-weight="700" fill="{RED}">{tag}</text>'
+            + "</g>"
         )
 
-    style = """
-    .deck-ring {
-      animation: deckOrbit 12s linear infinite;
-    }
-    @keyframes deckOrbit {
-      from { stroke-dashoffset: 2; }
-      to { stroke-dashoffset: -60; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .deck-ring { animation: none !important; stroke-dashoffset: 2 !important; }
-    }
-    """
+    style = (
+        card_enter_css(".card-enter", delay_s=0.04, duration_ms=260, offset_y=5)
+        + "\n"
+        + card_enter_css(
+            ".slot-in",
+            delay_s=0.10,
+            duration_ms=220,
+            offset_y=4,
+            start_scale=0.97,
+            keyframe_name="slotEnter",
+        )
+    )
 
     body = f"""
+  <g class="card-enter">
   <path d="{tabbed_panel_path(2, 2, w - 4, h - 4, tab_w=204, tab_h=22, cut=16)}"
         fill="{SURFACE}" stroke="{BORDER_QUIET}" stroke-width="1.2"/>
   <polygon points="2,2 206,2 228,24 2,24" fill="{YELLOW}"/>
@@ -337,6 +353,7 @@ def build_cyberware() -> str:
     FRAMEWORKS &amp; TOOLS
   </text>
   {''.join(fw_slots)}
+  </g>
     """
     return svg_wrap(w, h, body, "Cyberware — 18 Custom Cyberpunk Tech Modules", style=style)
 
@@ -446,7 +463,9 @@ PROJECTS = [
 
 def build_gigs_header() -> str:
     w, h = 880, 28
+    style = card_enter_css(".card-enter", delay_s=0.06, duration_ms=240, offset_y=2)
     body = f"""
+  <g class="card-enter">
   <polygon points="2,2 192,2 214,24 2,24" fill="{YELLOW}"/>
   <polygon points="189,2 194,2 216,24 211,24" fill="{RED}"/>
   <path d="M 2 24 L 2 2 L 192 2 L 214 24 L 878 24" fill="none" stroke="{BORDER_RED}" stroke-width="1.2"/>
@@ -458,8 +477,9 @@ def build_gigs_header() -> str:
     DEPLOYED PROJECTS · <tspan fill="{YELLOW_SOFT}">08 PUBLIC</tspan> · <tspan fill="{RED}">02 REDACTED</tspan>
   </text>
   <rect x="862" y="23" width="16" height="2" fill="{RED}"/>
+  </g>
     """
-    return svg_wrap(w, h, body, "02 // Gigs — Featured Projects")
+    return svg_wrap(w, h, body, "02 // Gigs — Featured Projects", style=style)
 
 
 def build_project_card(proj: dict) -> str:
@@ -480,18 +500,7 @@ def build_project_card(proj: dict) -> str:
         )
         rx -= 7.0
 
-    style = f"""
-    .gig-card {{
-      animation: gigEnter 280ms {EASE_OUT_QUINT} {delay:.2f}s both;
-    }}
-    @keyframes gigEnter {{
-      from {{ opacity: 0; transform: translateY(6px); }}
-      to {{ opacity: 1; transform: translateY(0); }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      .gig-card {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
-    }}
-    """
+    style = card_enter_css(".gig-card", delay_s=delay, duration_ms=280, offset_y=5)
 
     body = f"""
   <g class="gig-card">
@@ -591,18 +600,7 @@ def build_redacted_card(item: dict) -> str:
     </clipPath>
     """
 
-    style = f"""
-    .gig-card {{
-      animation: gigEnter 280ms {EASE_OUT_QUINT} {delay:.2f}s both;
-    }}
-    @keyframes gigEnter {{
-      from {{ opacity: 0; transform: translateY(6px); }}
-      to {{ opacity: 1; transform: translateY(0); }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      .gig-card {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
-    }}
-    """
+    style = card_enter_css(".gig-card", delay_s=delay, duration_ms=280, offset_y=5)
 
     bx = item["bar1_x"]
     bw = item["bar1_w"]
@@ -669,29 +667,31 @@ def build_redacted_card(item: dict) -> str:
 # ---------------------------------------------------------------------------
 CONTACTS = [
     (
-        "linkedin.svg", "LINKEDIN", "/in/yousefwalid",
+        "linkedin.svg", "LINKEDIN", "/in/yousefwalid", 0.18,
         '<rect x="2" y="2" width="14" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>'
         '<circle cx="6.2" cy="6.2" r="1" fill="currentColor"/>'
         '<line x1="6.2" y1="8.8" x2="6.2" y2="13" stroke="currentColor" stroke-width="1.6"/>'
         '<path d="M 9.4 13 L 9.4 9.8 C 9.4 8.6 12.2 8.5 12.2 10 L 12.2 13" fill="none" stroke="currentColor" stroke-width="1.6"/>',
     ),
     (
-        "discord.svg", "DISCORD", "ysfw",
+        "discord.svg", "DISCORD", "ysfw", 0.23,
         '<path d="M 3.8 5.5 C 6 4.2 12 4.2 14.2 5.5 L 15.8 12.5 C 13.8 14 11.8 14 11.2 13.1 L 10.5 12 C 9.6 12.3 8.4 12.3 7.5 12 L 6.8 13.1 C 6.2 14 4.2 14 2.2 12.5 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>'
         '<circle cx="6.8" cy="9.2" r="1.1" fill="currentColor"/>'
         '<circle cx="11.2" cy="9.2" r="1.1" fill="currentColor"/>',
     ),
     (
-        "email.svg", "EMAIL", "yousefwalid772@gmail.com",
+        "email.svg", "EMAIL", "yousefwalid772@gmail.com", 0.28,
         '<rect x="1.8" y="3.5" width="14.4" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/>'
         '<path d="M 2.2 4.4 L 9 9.8 L 15.8 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
     ),
 ]
 
 
-def build_contact(label: str, sub: str, icon: str) -> str:
+def build_contact(label: str, sub: str, icon: str, delay_s: float = 0.0) -> str:
     w, h = 285, 54
+    style = card_enter_css(".card-enter", delay_s=delay_s, duration_ms=260, offset_y=2)
     body = f"""
+  <g class="card-enter">
   <path d="{chamfer(2, 2, w - 4, h - 4, cut=10, corners=('br',))}"
         fill="{SURFACE}" stroke="{BORDER_QUIET}" stroke-width="1.2"/>
   <rect x="2" y="2" width="3" height="24" fill="{RED}"/>
@@ -702,8 +702,9 @@ def build_contact(label: str, sub: str, icon: str) -> str:
   <g transform="translate(256, 20)" fill="none" stroke="{RED}" stroke-width="1.5" stroke-linecap="square">
     <path d="M 2 10 L 10 2 M 4 2 L 10 2 L 10 8"/>
   </g>
+  </g>
     """
-    return svg_wrap(w, h, body, f"Connect — {label}")
+    return svg_wrap(w, h, body, f"Connect — {label}", style=style)
 
 
 # ---------------------------------------------------------------------------
@@ -711,14 +712,18 @@ def build_contact(label: str, sub: str, icon: str) -> str:
 # ---------------------------------------------------------------------------
 def build_footer() -> str:
     w, h = 880, 64
-    style = """
+    style = (
+        card_enter_css(".card-enter", delay_s=0.30, duration_ms=260, offset_y=2)
+        + """
     .eof-cur { animation: curBlink 1.4s steps(2, start) infinite; }
     @keyframes curBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.12; } }
     @media (prefers-reduced-motion: reduce) {
       .eof-cur { animation: none !important; opacity: 1 !important; }
     }
     """
+    )
     body = f"""
+  <g class="card-enter">
   <path d="{chamfer(2, 2, w - 4, h - 4, cut=12, corners=('br',))}"
         fill="{SURFACE}" stroke="{BORDER_QUIET}" stroke-width="1.2"/>
   <path d="M {w - 14} 2 L {w - 2} 2 L {w - 2} 14" fill="none" stroke="{RED}" stroke-width="1.6"/>
@@ -738,6 +743,7 @@ def build_footer() -> str:
   <!-- Crisp Relic Crimson Footer Barcode + Yellow Hazard Trim -->
   {barcode_svg(764, 18, 22, color=RED_BARCODE, seed="EOF77")}
   {hazard_stripes(764, 45, count=8, h=5, color=YELLOW_DIM)}
+  </g>
     """
     return svg_wrap(w, h, body, "A thing of beauty, I know, will never fade away — YSFW", style=style)
 
@@ -750,8 +756,8 @@ def main() -> None:
         write_svg(proj["file"], build_project_card(proj))
     for item in REDACTED_PROJECTS:
         write_svg(item["file"], build_redacted_card(item))
-    for fname, lbl, sub, ico in CONTACTS:
-        write_svg(fname, build_contact(lbl, sub, ico))
+    for fname, lbl, sub, delay_s, ico in CONTACTS:
+        write_svg(fname, build_contact(lbl, sub, ico, delay_s=delay_s))
     write_svg("footer.svg", build_footer())
     print("Generated all v10 Yellow + Crimson Cyberpunk 2077 SVGs.")
 

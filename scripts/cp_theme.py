@@ -151,6 +151,35 @@ def scanline_defs(pattern_id: str = "hudScan", opacity: float = 0.025) -> str:
     )
 
 
+def card_enter_css(
+    selector: str = ".card-enter",
+    delay_s: float = 0.0,
+    duration_ms: int = 260,
+    offset_y: float = 5,
+    start_scale: float = 0.985,
+    keyframe_name: str = "cardEnter",
+) -> str:
+    """Shared entrance animation CSS for SVG cards with reduced-motion fade fallback."""
+    return (
+        f"{selector} {{\n"
+        f"  transform-box: fill-box;\n"
+        f"  transform-origin: center;\n"
+        f"  animation: {keyframe_name} {duration_ms}ms {EASE_OUT_QUINT} {delay_s:.2f}s both;\n"
+        f"}}\n"
+        f"@keyframes {keyframe_name} {{\n"
+        f"  from {{ opacity: 0; transform: translateY({offset_y:g}px) scale({start_scale:g}); }}\n"
+        f"  to {{ opacity: 1; transform: translateY(0) scale(1); }}\n"
+        f"}}\n"
+        f"@keyframes {keyframe_name}Fade {{\n"
+        f"  from {{ opacity: 0; }}\n"
+        f"  to {{ opacity: 1; }}\n"
+        f"}}\n"
+        f"@media (prefers-reduced-motion: reduce) {{\n"
+        f"  {selector} {{ animation: {keyframe_name}Fade 180ms ease both; transform: none; }}\n"
+        f"}}"
+    )
+
+
 def svg_wrap(
     width: int,
     height: int,

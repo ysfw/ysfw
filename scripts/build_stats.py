@@ -30,6 +30,7 @@ from cp_theme import (
     TEXT_MUTED,
     YELLOW,
     YELLOW_SOFT,
+    card_enter_css,
     chamfer,
     esc,
     svg_wrap,
@@ -240,7 +241,9 @@ def render_contrib_svg(gh: dict[str, Any]) -> str:
     </clipPath>
     """
 
-    style = """
+    style = (
+        card_enter_css(".card-enter", delay_s=0.08, duration_ms=260, offset_y=5)
+        + """
     .breach-beam { animation: breachScan 11s linear infinite; }
     @keyframes breachScan {
       0% { transform: translateX(-40px); }
@@ -250,8 +253,10 @@ def render_contrib_svg(gh: dict[str, Any]) -> str:
       .breach-beam { animation: none !important; opacity: 0 !important; }
     }
     """
+    )
 
     body = f"""
+  <g class="card-enter">
   <path d="{tabbed_panel_path(2, 2, w - 4, h - 4, tab_w=246, tab_h=22, cut=16)}"
         fill="{SURFACE}" stroke="{BORDER_QUIET}" stroke-width="1.2"/>
   <polygon points="2,2 248,2 270,24 2,24" fill="{YELLOW}"/>
@@ -281,6 +286,7 @@ def render_contrib_svg(gh: dict[str, Any]) -> str:
   <rect x="54" y="157.5" width="5" height="5" fill="{RED}"/>
   <text x="65" y="164" class="mono" font-size="8.8" letter-spacing="1" fill="{TEXT_MUTED}">BUFFER // 52-WEEK COMMIT MATRIX</text>
   <text x="858" y="164" text-anchor="end" class="mono" font-size="9" font-weight="600" letter-spacing="0.9" fill="{YELLOW_SOFT}">{esc(total_str)}</text>
+  </g>
     """
     return svg_wrap(w, h, body, "52-Week Contribution Graph — Breach Protocol Matrix", defs=defs, style=style)
 
@@ -305,7 +311,10 @@ def render_codeforces_svg(cf: dict[str, Any]) -> str:
             f'<text x="{tx + 13}" y="89" class="num" font-size="21" font-weight="700" fill="{col}">{esc(val)}</text>'
         )
 
+    style = card_enter_css(".card-enter", delay_s=0.14, duration_ms=260, offset_y=4)
+
     body = f"""
+  <g class="card-enter">
   <path d="{tabbed_panel_path(2, 2, w - 4, h - 4, tab_w=204, tab_h=22, cut=14)}"
         fill="{SURFACE}" stroke="{BORDER_QUIET}" stroke-width="1.2"/>
   <polygon points="2,2 206,2 228,24 2,24" fill="{YELLOW}"/>
@@ -321,8 +330,9 @@ def render_codeforces_svg(cf: dict[str, Any]) -> str:
   <path d="M 418 24 L 432 24 L 432 38" fill="none" stroke="{RED}" stroke-width="1.6"/>
 
   {''.join(tile_svg)}
+  </g>
     """
-    return svg_wrap(w, h, body, f"Codeforces Daemon — {cf['handle']}")
+    return svg_wrap(w, h, body, f"Codeforces Daemon — {cf['handle']}", style=style)
 
 
 def render_leetcode_svg(lc: dict[str, Any]) -> str:
@@ -350,7 +360,10 @@ def render_leetcode_svg(lc: dict[str, Any]) -> str:
 
     rank_str = f'RANK #{lc["ranking"]:,}' if isinstance(lc["ranking"], int) and lc["ranking"] > 0 else "U/YSFW"
 
+    style = card_enter_css(".card-enter", delay_s=0.20, duration_ms=260, offset_y=4)
+
     body = f"""
+  <g class="card-enter">
   <path d="{tabbed_panel_path(2, 2, w - 4, h - 4, tab_w=192, tab_h=22, cut=14)}"
         fill="{SURFACE}" stroke="{BORDER_QUIET}" stroke-width="1.2"/>
   <polygon points="2,2 194,2 216,24 2,24" fill="{YELLOW}"/>
@@ -374,8 +387,9 @@ def render_leetcode_svg(lc: dict[str, Any]) -> str:
   <text x="248" y="64" class="mono" font-size="10" font-weight="700" fill="{YELLOW}">M <tspan font-size="14" fill="{TEXT_MAIN}">{esc(fmt(lc["medium"]))}</tspan></text>
   <text x="338" y="64" class="mono" font-size="10" font-weight="700" fill="{RED}">H <tspan font-size="14" fill="{TEXT_MAIN}">{esc(fmt(lc["hard"]))}</tspan></text>
   {''.join(bar_svg)}
+  </g>
     """
-    return svg_wrap(w, h, body, f"LeetCode Daemon — {lc['handle']}")
+    return svg_wrap(w, h, body, f"LeetCode Daemon — {lc['handle']}", style=style)
 
 
 def build_seed_data() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
