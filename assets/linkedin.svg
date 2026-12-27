@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="285" height="54" viewBox="0 0 285 54" role="img" aria-label="Connect — LINKEDIN">
+  <title>Connect — LINKEDIN</title>
+  <style><![CDATA[
+.sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; }
+.num { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-variant-numeric: tabular-nums; }
+
+]]></style>
+  
+  
+  <path d="M 2 2 L 283 2 L 283 42 L 273 52 L 2 52 Z"
+        fill="#101015" stroke="#272733" stroke-width="1.2"/>
+  <rect x="2" y="2" width="3" height="24" fill="#f43f5e"/>
+  <path d="M 16 11 L 48 11 L 48 38 L 43 43 L 16 43 Z" fill="#0a0a0e" stroke="#1f1f29" stroke-width="1"/>
+  <g transform="translate(23, 18)" color="#fcee0a"><rect x="2" y="2" width="14" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6.2" cy="6.2" r="1" fill="currentColor"/><line x1="6.2" y1="8.8" x2="6.2" y2="13" stroke="currentColor" stroke-width="1.6"/><path d="M 9.4 13 L 9.4 9.8 C 9.4 8.6 12.2 8.5 12.2 10 L 12.2 13" fill="none" stroke="currentColor" stroke-width="1.6"/></g>
+  <text x="58" y="24" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#f2f3f7">LINKEDIN</text>
+  <text x="58" y="40" class="mono" font-size="9.5" fill="#8c92a6">/in/yousefwalid</text>
+  <g transform="translate(256, 20)" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-linecap="square">
+    <path d="M 2 10 L 10 2 M 4 2 L 10 2 L 10 8"/>
+  </g>
+    
+</svg>

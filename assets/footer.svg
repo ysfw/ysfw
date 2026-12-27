@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="64" viewBox="0 0 880 64" role="img" aria-label="A thing of beauty, I know, will never fade away — YSFW">
+  <title>A thing of beauty, I know, will never fade away — YSFW</title>
+  <style><![CDATA[
+.sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; }
+.num { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    .eof-cur { animation: curBlink 1.4s steps(2, start) infinite; }
+    @keyframes curBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.12; } }
+    @media (prefers-reduced-motion: reduce) {
+      .eof-cur { animation: none !important; opacity: 1 !important; }
+    }
+    
+]]></style>
+  
+  
+  <path d="M 2 2 L 878 2 L 878 50 L 866 62 L 2 62 Z"
+        fill="#101015" stroke="#272733" stroke-width="1.2"/>
+  <path d="M 866 2 L 878 2 L 878 14" fill="none" stroke="#f43f5e" stroke-width="1.6"/>
+
+  <polygon points="2,2 132,2 118,62 2,62" fill="#fcee0a"/>
+  <text x="16" y="36" class="mono" font-size="10.5" font-weight="800" letter-spacing="1.2" fill="#0a0a0e">EOF // 2077</text>
+  <rect class="eof-cur" x="103" y="27" width="5" height="9" fill="#f43f5e"/>
+
+  <text x="452" y="29" text-anchor="middle" class="sans" font-size="13.5" font-weight="600"
+        font-style="italic" letter-spacing="0.4" fill="#f2f3f7">
+    "A thing of beauty, I know, will never fade away."
+  </text>
+  <text x="452" y="48" text-anchor="middle" class="mono" font-size="9.5" letter-spacing="1.4" fill="#8c92a6">
+    YSFW <tspan fill="#f43f5e">//</tspan> END OF TRANSMISSION
+  </text>
+
+  <!-- Crisp Relic Crimson Footer Barcode + Yellow Hazard Trim -->
+  <rect x="764" y="18" width="2" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="767" y="18" width="1" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="770" y="18" width="3" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="774" y="18" width="1" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="776" y="18" width="1" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="779" y="18" width="2" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="782" y="18" width="1" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="785" y="18" width="3" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="789" y="18" width="2" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="792" y="18" width="1" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="795" y="18" width="1" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="797" y="18" width="2" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="801" y="18" width="3" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="805" y="18" width="1" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="807" y="18" width="2" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="810" y="18" width="1" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="812" y="18" width="1" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="815" y="18" width="3" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="819" y="18" width="1" height="22" fill="#c82342" shape-rendering="crispEdges"/><rect x="822" y="18" width="2" height="22" fill="#c82342" shape-rendering="crispEdges"/>
+  <polygon points="767,45 771,45 768,50 764,50" fill="#a89f20"/><polygon points="775,45 779,45 776,50 772,50" fill="#a89f20"/><polygon points="783,45 787,45 784,50 780,50" fill="#a89f20"/><polygon points="791,45 795,45 792,50 788,50" fill="#a89f20"/><polygon points="799,45 803,45 800,50 796,50" fill="#a89f20"/><polygon points="807,45 811,45 808,50 804,50" fill="#a89f20"/><polygon points="815,45 819,45 816,50 812,50" fill="#a89f20"/><polygon points="823,45 827,45 824,50 820,50" fill="#a89f20"/>
+    
+</svg>

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="248" viewBox="0 0 880 248" role="img" aria-label="YSFW // Yousef Walid Cyberpunk 2077 Merc Dossier">
+  <title>YSFW // Yousef Walid Cyberpunk 2077 Merc Dossier</title>
+  <style><![CDATA[
+.sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; }
+.num { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    .bio-row {
+      animation: rowEnter 320ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    }
+    .bio-r0 { animation-delay: 40ms; }
+    .bio-r1 { animation-delay: 85ms; }
+    .bio-r2 { animation-delay: 130ms; }
+    .bio-r3 { animation-delay: 175ms; }
+    @keyframes rowEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ram-in {
+      animation: ramBoot 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    }
+    @keyframes ramBoot {
+      from { opacity: 0; transform: translateX(-4px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .ram-0 { animation-delay: 0.26s; }
+.ram-1 { animation-delay: 0.29s; }
+.ram-2 { animation-delay: 0.32s; }
+.ram-3 { animation-delay: 0.35s; }
+.ram-4 { animation-delay: 0.38s; }
+.ram-5 { animation-delay: 0.41s; }
+.ram-6 { animation-delay: 0.44s; }
+.ram-7 { animation-delay: 0.47s; }
+.ram-8 { animation-delay: 0.50s; }
+.ram-9 { animation-delay: 0.53s; }
+.ram-10 { animation-delay: 0.56s; }
+
+    .pulse { animation: netPulse 3.6s ease-in-out infinite; }
+    @keyframes netPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .glitch-edge { animation: edgeShift 9s steps(2, start) infinite; }
+    @keyframes edgeShift {
+      0%, 93%, 100% { transform: translate(2.5px, 1.5px); opacity: 0.4; }
+      94.5% { transform: translate(5.5px, -1px); opacity: 0.9; }
+      96% { transform: translate(-2px, 1.5px); opacity: 0.65; }
+      97.5% { transform: translate(2.5px, 1.5px); opacity: 0.4; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bio-row, .ram-in, .pulse { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .glitch-edge { animation: none !important; transform: translate(2.5px, 1.5px) !important; opacity: 0.4 !important; }
+    }
+    
+]]></style>
+  <defs>
+
+    <pattern id="heroScan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" opacity="0.024"/></pattern>
+    <clipPath id="rightClip">
+      <path d="M 340 2 L 512 2 L 534 24 L 878 24 L 878 230 L 862 246 L 340 246 Z"/>
+    </clipPath>
+    
+</defs>
+  
+  <!-- LEFT PLATE: Solid Cyber Yellow Identity Slab -->
+  <path d="M 2 2 L 328 2 L 328 222 L 304 246 L 2 246 Z" fill="#fcee0a"/>
+  <rect x="20" y="18" width="8" height="8" fill="#f43f5e"/>
+  <text x="34" y="25.5" class="mono" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="#0a0a0e">
+    MERC_ID // NC-ALEX-2023
+  </text>
+  <line x1="20" y1="34" x2="308" y2="34" stroke="#0a0a0e" stroke-width="1" opacity="0.25"/>
+
+  <!-- Slanted YSFW Logotype + Rare Cyan Glitch Edge -->
+  <g transform="translate(24, 52) skewX(-8)">
+    <path class="glitch-edge" d="M 0 0 L 14 0 L 25 22 L 36 0 L 50 0 L 31 33 L 31 54 L 19 54 L 19 33 Z M 68 0 L 112 0 L 108 11 L 73 11 L 73 21.5 L 105 21.5 L 112 28.5 L 112 47 L 105 54 L 60 54 L 64 43 L 100 43 L 100 32.5 L 68 32.5 L 61 25.5 L 61 7 Z M 131 0 L 173 0 L 167 11 L 137 11 L 137 22 L 163 22 L 157 33 L 137 33 L 137 54 L 125 54 L 125 6 Z M 184 0 L 197 0 L 205 36 L 214 13 L 225 13 L 234 36 L 242 0 L 255 0 L 241 54 L 229 54 L 219.5 30 L 210 54 L 198 54 Z" fill="#18d8e8"/>
+    <path d="M 0 0 L 14 0 L 25 22 L 36 0 L 50 0 L 31 33 L 31 54 L 19 54 L 19 33 Z M 68 0 L 112 0 L 108 11 L 73 11 L 73 21.5 L 105 21.5 L 112 28.5 L 112 47 L 105 54 L 60 54 L 64 43 L 100 43 L 100 32.5 L 68 32.5 L 61 25.5 L 61 7 Z M 131 0 L 173 0 L 167 11 L 137 11 L 137 22 L 163 22 L 157 33 L 137 33 L 137 54 L 125 54 L 125 6 Z M 184 0 L 197 0 L 205 36 L 214 13 L 225 13 L 234 36 L 242 0 L 255 0 L 241 54 L 229 54 L 219.5 30 L 210 54 L 198 54 Z" fill="#0a0a0e"/>
+  </g>
+
+  <rect x="20" y="124" width="28" height="4" fill="#f43f5e"/>
+  <text x="56" y="131" class="sans" font-size="16" font-weight="800" letter-spacing="2" fill="#0a0a0e">
+    YOUSEF WALID
+  </text>
+  <text x="20" y="151" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.4" fill="#242108">
+    CSE STUDENT @ FOE · ALEXANDRIA
+  </text>
+
+  <!-- Official ECPC Finalist Rank Stamp -->
+  <path d="M 20 161 L 154 161 L 154 177 L 148 183 L 20 183 Z" fill="#0a0a0e"/>
+  <rect x="20" y="161" width="3.5" height="22" fill="#f43f5e"/>
+  <polygon points="33,168.5 36.5,172 33,175.5 29.5,172" fill="#fcee0a"/>
+  <text x="43" y="175.5" class="mono" font-size="9.5" font-weight="800" letter-spacing="1.2" fill="#fcee0a">
+    ECPC FINALIST
+  </text>
+
+  <line x1="20" y1="193" x2="300" y2="193" stroke="#0a0a0e" stroke-width="1" opacity="0.25"/>
+  <rect x="20" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="23" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="25" y="201" width="3" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="30" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="32" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="34" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="38" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="40" y="201" width="3" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="45" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="48" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="50" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="53" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="56" y="201" width="3" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="61" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="63" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="66" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="68" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="70" y="201" width="3" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="75" y="201" width="1" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/><rect x="77" y="201" width="2" height="22" fill="#0a0a0e" shape-rendering="crispEdges"/>
+  <text x="20" y="235" class="mono" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#242108">
+    VER 20.77 // FULL-STACK · SYSTEMS
+  </text>
+  <text x="288" y="218" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#0a0a0e">@ysfw</text>
+
+  <!-- RIGHT PLATE: Matte Obsidian Bio Dossier + Yellow Tab + Crimson Tactical Accents -->
+  <path d="M 340 2 L 512 2 L 534 24 L 878 24 L 878 230 L 862 246 L 340 246 Z"
+        fill="#101015" stroke="#272733" stroke-width="1.2"/>
+  <g clip-path="url(#rightClip)">
+    <rect x="340" y="2" width="538" height="244" fill="url(#heroScan)"/>
+    <polygon points="340,2 512,2 534,24 340,24" fill="#fcee0a"/>
+    <!-- Crisp crimson trailing diagonal accent along tab edge -->
+    <polygon points="509,2 514,2 536,24 531,24" fill="#f43f5e"/>
+    <line x1="340" y1="24" x2="878" y2="24" stroke="#5c1b2c" stroke-width="1"/>
+  </g>
+  <rect x="352" y="9" width="5" height="9" fill="#f43f5e"/>
+  <text x="364" y="17" class="mono" font-size="10.5" font-weight="800" letter-spacing="1.4" fill="#0a0a0e">
+    DOSSIER // BIO
+  </text>
+  <circle class="pulse" cx="764" cy="13" r="3.5" fill="#f43f5e"/>
+  <text x="774" y="16.5" class="mono" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#e3d622">
+    NET // ONLINE
+  </text>
+  <path d="M 862 24 L 878 24 L 878 38" fill="none" stroke="#f43f5e" stroke-width="1.6"/>
+
+  <g class="bio-row bio-r0"><path d="M 362 50 L 406 50 L 406 66 L 402 70 L 362 70 Z" fill="#17171f" stroke="#272733" stroke-width="1"/><rect x="362" y="50" width="2.5" height="20" fill="#fcee0a"/><text x="385" y="63.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#fcee0a">EDU</text><text x="418" y="63.5" class="mono" font-size="11.2" letter-spacing="0.15"><tspan font-weight="700" fill="#f2f3f7">Junior CSE undergrad</tspan><tspan fill="#f43f5e"> // </tspan><tspan fill="#c2c7d4">always chasing the next upgrade</tspan></text></g><g class="bio-row bio-r1"><path d="M 362 84 L 406 84 L 406 100 L 402 104 L 362 104 Z" fill="#17171f" stroke="#272733" stroke-width="1"/><rect x="362" y="84" width="2.5" height="20" fill="#e3d622"/><text x="385" y="97.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#e3d622">FILM</text><text x="418" y="97.5" class="mono" font-size="11.2" letter-spacing="0.15"><tspan font-weight="700" fill="#f2f3f7">Cinephile</tspan><tspan fill="#f43f5e"> // </tspan><tspan fill="#c2c7d4">scanning for the next great film or series</tspan></text></g><g class="bio-row bio-r2"><path d="M 362 118 L 406 118 L 406 134 L 402 138 L 362 138 Z" fill="#17171f" stroke="#272733" stroke-width="1"/><rect x="362" y="118" width="2.5" height="20" fill="#18d8e8"/><text x="385" y="131.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#18d8e8">OS</text><text x="418" y="131.5" class="mono" font-size="11.2" letter-spacing="0.15"><tspan font-weight="700" fill="#f2f3f7">Ubuntu daily driver</tspan><tspan fill="#f43f5e"> // </tspan><tspan fill="#c2c7d4">terminal-first, penguins run the grid</tspan></text></g><g class="bio-row bio-r3"><path d="M 362 152 L 406 152 L 406 168 L 402 172 L 362 172 Z" fill="#17171f" stroke="#272733" stroke-width="1"/><rect x="362" y="152" width="2.5" height="20" fill="#f43f5e"/><text x="385" y="165.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#f43f5e">DEV</text><text x="418" y="165.5" class="mono" font-size="11.2" letter-spacing="0.15"><tspan font-weight="700" fill="#f2f3f7">Full-Stack loadout</tspan><tspan fill="#f43f5e"> // </tspan><tspan fill="#c2c7d4">leveling up web, APIs &amp; systems</tspan></text></g>
+
+  <line x1="362" y1="200" x2="854" y2="200" stroke="#1f1f29" stroke-width="1"/>
+  <polygon class="ram-in ram-0" points="365,213 376,213 373,221 362,221" fill="#fcee0a"/><polygon class="ram-in ram-1" points="381,213 392,213 389,221 378,221" fill="#fcee0a"/><polygon class="ram-in ram-2" points="397,213 408,213 405,221 394,221" fill="#fcee0a"/><polygon class="ram-in ram-3" points="413,213 424,213 421,221 410,221" fill="#fcee0a"/><polygon class="ram-in ram-4" points="429,213 440,213 437,221 426,221" fill="#fcee0a"/><polygon class="ram-in ram-5" points="445,213 456,213 453,221 442,221" fill="#fcee0a"/><polygon class="ram-in ram-6" points="461,213 472,213 469,221 458,221" fill="#fcee0a"/><polygon class="ram-in ram-7" points="477,213 488,213 485,221 474,221" fill="#fcee0a"/><polygon class="ram-in ram-8" points="493,213 504,213 501,221 490,221" fill="#fcee0a"/><polygon class="ram-in ram-9" points="509,213 520,213 517,221 506,221" fill="#f43f5e"/><polygon class="ram-in ram-10" points="525,213 536,213 533,221 522,221" fill="#f43f5e"/><polygon points="541,213 552,213 549,221 538,221" fill="#17171f"/><polygon points="557,213 568,213 565,221 554,221" fill="#17171f"/><polygon points="573,213 584,213 581,221 570,221" fill="#17171f"/>
+  <text x="854" y="220" text-anchor="end" class="mono" font-size="9.5" letter-spacing="1.1" fill="#8c92a6">
+    RAM <tspan fill="#f43f5e" font-weight="700">11/14</tspan> · ALEXANDRIA, EG
+  </text>
+    
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="28" viewBox="0 0 880 28" role="img" aria-label="02 // Gigs — Featured Projects">
+  <title>02 // Gigs — Featured Projects</title>
+  <style><![CDATA[
+.sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; }
+.num { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-variant-numeric: tabular-nums; }
+
+]]></style>
+  
+  
+  <polygon points="2,2 192,2 214,24 2,24" fill="#fcee0a"/>
+  <polygon points="189,2 194,2 216,24 211,24" fill="#f43f5e"/>
+  <path d="M 2 24 L 2 2 L 192 2 L 214 24 L 878 24" fill="none" stroke="#5c1b2c" stroke-width="1.2"/>
+  <rect x="14" y="9" width="5" height="9" fill="#f43f5e"/>
+  <text x="26" y="17" class="mono" font-size="10.5" font-weight="800" letter-spacing="1.4" fill="#0a0a0e">
+    02 // GIGS
+  </text>
+  <text x="862" y="16.5" text-anchor="end" class="mono" font-size="9.5" letter-spacing="1.2" fill="#8c92a6">
+    DEPLOYED PROJECTS · <tspan fill="#e3d622">08 PUBLIC</tspan> · <tspan fill="#f43f5e">02 REDACTED</tspan>
+  </text>
+  <rect x="862" y="23" width="16" height="2" fill="#f43f5e"/>
+    
+</svg>
