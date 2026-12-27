@@ -7,7 +7,7 @@
 .gig-card {
   transform-box: fill-box;
   transform-origin: center;
-  animation: cardEnter 650ms cubic-bezier(0.33, 1, 0.68, 1) 0.32s both;
+  animation: cardEnter 650ms cubic-bezier(0.33, 1, 0.68, 1) 0.40s both;
 }
 @keyframes cardEnter {
   from { opacity: 0; transform: translateY(5px) scale(0.985); }
@@ -36,7 +36,7 @@
     <g transform="translate(20, 16) scale(1.0833)"><path d="M 3 10.5 L 12 3 L 21 10.5" fill="none" stroke="#18d8e8" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/><polygon points="5.5,11 18.5,11 18.5,19 16.5,21 5.5,21" fill="#240d15" stroke="#f43f5e" stroke-width="1.25" stroke-linejoin="miter"/><path d="M 9.2 18.8 L 13.8 14.2 M 13.2 12.6 L 15.6 12.6 L 16.2 13.8 L 14.8 15.2 L 13.6 14.6 Z" fill="#fcee0a" stroke="#fcee0a" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/><rect x="7.4" y="17.2" width="2.4" height="2.4" fill="#fcee0a"/><rect x="10.8" y="2.2" width="2.4" height="2.4" fill="#f43f5e"/></g>
 
     <text x="60" y="24" class="mono" font-size="8.8" font-weight="700" letter-spacing="1.2" fill="#e3d622">
-      GIG-04 <tspan fill="#f43f5e">//</tspan> <tspan fill="#a1a8bc">ANGULAR / FLASK</tspan>
+      GIG-05 <tspan fill="#f43f5e">//</tspan> <tspan fill="#a1a8bc">ANGULAR / FLASK</tspan>
     </text>
     <text x="60" y="43" class="sans" font-size="16" font-weight="700" letter-spacing="0.2" fill="#f2f3f7">
       Handy
