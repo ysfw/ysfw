@@ -382,39 +382,39 @@ def build_cyberware() -> str:
 # ---------------------------------------------------------------------------
 PROJECTS = [
     {
-        "file": "p-edos.svg",
-        "repo": "EDOS",
-        "code": "GIG-01",
-        "title": "EDOS",
-        "line1": "Real-time emergency dispatch optimization",
-        "line2": "platform with a live admin map dashboard.",
-        "lang": "TypeScript",
-        "icon": "EDOS",
-        "tags": ["FULL-STACK", "LIVE MAPS"],
-        "delay": 0.08,
-    },
-    {
-        "file": "p-agarly.svg",
-        "repo": "Agarly",
-        "code": "GIG-02",
-        "title": "Agarly",
-        "line1": "Local community asset-rental platform built",
-        "line2": "around interactive map-based discovery.",
-        "lang": "TypeScript",
-        "icon": "Agarly",
-        "tags": ["PLATFORM", "GEO-MAP"],
-        "delay": 0.16,
-    },
-    {
         "file": "p-jaryn.svg",
         "repo": "Jaryn",
-        "code": "GIG-03",
+        "code": "GIG-01",
         "title": "Jaryn",
         "line1": "Full-stack web email application built to",
         "line2": "simulate core mail workflows &amp; design patterns.",
         "lang": "Java",
         "icon": "Jaryn",
         "tags": ["SPRING BOOT", "OOP"],
+        "delay": 0.08,
+    },
+    {
+        "file": "p-edos.svg",
+        "repo": "EDOS",
+        "code": "GIG-02",
+        "title": "EDOS",
+        "line1": "Real-time emergency dispatch optimization",
+        "line2": "platform with a live admin map dashboard.",
+        "lang": "TypeScript",
+        "icon": "EDOS",
+        "tags": ["FULL-STACK", "LIVE MAPS"],
+        "delay": 0.16,
+    },
+    {
+        "file": "p-agarly.svg",
+        "repo": "Agarly",
+        "code": "GIG-03",
+        "title": "Agarly",
+        "line1": "Local community asset-rental platform built",
+        "line2": "around interactive map-based discovery.",
+        "lang": "TypeScript",
+        "icon": "Agarly",
+        "tags": ["PLATFORM", "GEO-MAP"],
         "delay": 0.24,
     },
     {
@@ -502,28 +502,52 @@ PROJECTS = [
         "delay": 0.80,
     },
     {
+        "file": "p-numerical-solver.svg",
+        "repo": "Numerical-Methods-Solver",
+        "code": "GIG-11",
+        "title": "Numerical Solver",
+        "line1": "Linear systems (Gauss, LU, Jacobi, Seidel) &amp;",
+        "line2": "root-finding toolkit with step traces &amp; plots.",
+        "lang": "Python",
+        "icon": "Numerical-Methods-Solver",
+        "tags": ["NUMERICAL", "PLOTTING"],
+        "delay": 0.88,
+    },
+    {
+        "file": "p-saul.svg",
+        "repo": "Saul",
+        "code": "GIG-12",
+        "title": "Saul",
+        "line1": "Smart Study Advisor built across multiple",
+        "line2": "paradigms with Prolog, React Native &amp; Gemini.",
+        "lang": "Prolog / RN",
+        "icon": "Saul",
+        "tags": ["AI ADVISOR", "MULTI-PARADIGM"],
+        "delay": 0.96,
+    },
+    {
         "file": "p-hide-and-seek.svg",
         "repo": "Hide-and-Seek",
-        "code": "GIG-11",
+        "code": "GIG-13",
         "title": "Hide & Seek",
         "line1": "Hide-and-seek game where AI picks optimal moves",
         "line2": "via probability, game theory &amp; linear programming.",
         "lang": "Java",
         "icon": "Hide-and-Seek",
         "tags": ["GAME THEORY", "LP"],
-        "delay": 0.88,
+        "delay": 1.04,
     },
     {
         "file": "p-connect-4.svg",
         "repo": "Connect-4",
-        "code": "GIG-12",
+        "code": "GIG-14",
         "title": "Connect-4",
         "line1": "3D Connect 4 AI using K-ply Alpha-Beta Minimax",
         "line2": "with a live search-tree inspector &amp; Three.js board.",
         "lang": "Python / JS",
         "icon": "Connect-4",
         "tags": ["MINIMAX", "THREE.JS"],
-        "delay": 0.96,
+        "delay": 1.12,
     },
 ]
 
@@ -541,7 +565,7 @@ def build_gigs_header() -> str:
     02 // GIGS
   </text>
   <text x="862" y="16.5" text-anchor="end" class="mono" font-size="9.5" letter-spacing="1.2" fill="{TEXT_MUTED}">
-    DEPLOYED PROJECTS · <tspan fill="{YELLOW_SOFT}">12 PUBLIC</tspan> · <tspan fill="{RED}">02 REDACTED</tspan>
+    DEPLOYED PROJECTS · <tspan fill="{YELLOW_SOFT}">14 PUBLIC</tspan> · <tspan fill="{RED}">02 REDACTED</tspan>
   </text>
   <rect x="862" y="23" width="16" height="2" fill="{RED}"/>
   </g>
@@ -612,7 +636,7 @@ def build_project_card(proj: dict) -> str:
 REDACTED_PROJECTS = [
     {
         "file": "p-redacted-1.svg",
-        "code": "GIG-13",
+        "code": "GIG-15",
         "clearance": "CLEARANCE // LVL-05",
         "icon": "REDACTED_1",
         "line1_prefix": "Private build — ",
@@ -621,11 +645,11 @@ REDACTED_PROJECTS = [
         "line1_suffix": " active.",
         "line2": "Repository encrypted pending public deployment.",
         "tags": ["CLASSIFIED", "IN DEV"],
-        "delay": 1.04,
+        "delay": 1.20,
     },
     {
         "file": "p-redacted-2.svg",
-        "code": "GIG-14",
+        "code": "GIG-16",
         "clearance": "CLEARANCE // BLACKWALL",
         "icon": "REDACTED_2",
         "line1_prefix": "Stealth system — ",
@@ -634,7 +658,7 @@ REDACTED_PROJECTS = [
         "line1_suffix": " locked.",
         "line2": "Source code restricted until official release.",
         "tags": ["REDACTED", "PRIVATE"],
-        "delay": 1.12,
+        "delay": 1.28,
     },
 ]
 

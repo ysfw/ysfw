@@ -1,4 +1,4 @@
-"""18 Cyberpunk 2077 tech icons (including MySQL) + 12 project emblems on a 24x24 grid.
+"""18 Cyberpunk 2077 tech icons (including MySQL) + 14 project emblems on a 24x24 grid.
 
 Strictly uses the 3-color Cyberpunk 2077 triad: Yellow, Crimson, Cyan + neutral monochrome.
 """
@@ -188,7 +188,7 @@ CYBER_ICONS: dict[str, str] = {
 }
 
 # ---------------------------------------------------------------------------
-# 12 Bespoke Cyberpunk 2077 Project Emblems (Strict Triad)
+# 14 Bespoke Cyberpunk 2077 Project Emblems (Strict Triad)
 # ---------------------------------------------------------------------------
 PROJECT_ICONS: dict[str, str] = {
     "EDOS": (
@@ -309,6 +309,30 @@ PROJECT_ICONS: dict[str, str] = {
         f'fill="{YELLOW}" stroke="{YELLOW}" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>'
         f'<rect x="7.4" y="17.2" width="2.4" height="2.4" fill="{YELLOW}"/>'
         f'<rect x="10.8" y="2.2" width="2.4" height="2.4" fill="{RED}"/>'
+    ),
+    "Numerical-Methods-Solver": (
+        # Coordinate axes + nonlinear root-finding curve + crimson root marker
+        f'<polygon points="3,3 21,3 21,18.5 18.5,21 3,21" '
+        f'fill="{CYAN_DARK}" stroke="{CYAN}" stroke-width="1.25" stroke-linejoin="miter"/>'
+        f'<line x1="5.5" y1="12.5" x2="18.8" y2="12.5" stroke="{CYAN}" stroke-width="1" opacity="0.65"/>'
+        f'<line x1="7.5" y1="5.2" x2="7.5" y2="18.8" stroke="{CYAN}" stroke-width="1" opacity="0.65"/>'
+        f'<path d="M 5.2 18.2 L 9.5 15.8 L 12.8 12.5 L 15.2 7.5 L 18.8 5.8" '
+        f'fill="none" stroke="{YELLOW}" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"/>'
+        f'<polygon points="12.8,9.8 15.5,12.5 12.8,15.2 10.1,12.5" fill="{RED}" stroke="{SURFACE_DEEP}" stroke-width="0.7"/>'
+        f'<rect x="12.1" y="11.8" width="1.4" height="1.4" fill="{YELLOW}"/>'
+    ),
+    "Saul": (
+        # Multi-paradigm study advisor hex crest + central AI spark + 3 paradigm nodes
+        f'<polygon points="12,2.5 20.2,7.2 20.2,16.8 12,21.5 3.8,16.8 3.8,7.2" '
+        f'fill="{RED_DARK}" stroke="{CYAN}" stroke-width="1.3" stroke-linejoin="miter"/>'
+        f'<line x1="12" y1="12" x2="12" y2="5.2" stroke="{CYAN}" stroke-width="1.15" opacity="0.8"/>'
+        f'<line x1="12" y1="12" x2="6.2" y2="15.4" stroke="{CYAN}" stroke-width="1.15" opacity="0.8"/>'
+        f'<line x1="12" y1="12" x2="17.8" y2="15.4" stroke="{CYAN}" stroke-width="1.15" opacity="0.8"/>'
+        f'<polygon points="12,7.6 15.8,12 12,16.4 8.2,12" fill="{YELLOW}" stroke="{SURFACE_DEEP}" stroke-width="0.7"/>'
+        f'<rect x="11" y="11" width="2" height="2" fill="{SURFACE_DEEP}"/>'
+        f'<rect x="10.4" y="3.6" width="3.2" height="3.2" fill="{YELLOW}"/>'
+        f'<rect x="4.6" y="13.8" width="3.2" height="3.2" fill="{RED}"/>'
+        f'<rect x="16.2" y="13.8" width="3.2" height="3.2" fill="{CYAN}"/>'
     ),
 
     # Redacted Gig 09 — Encrypted NetWatch ICE Padlock
