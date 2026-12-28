@@ -14,7 +14,7 @@
 <a href="https://github.com/ysfw/CSED_Vault"><img src="./assets/p-csed-vault.svg" width="49.3%" alt="CSED_Vault — Department student resource hub built with Angular and Supabase" /></a>&nbsp;<a href="https://github.com/ysfw/SortO"><img src="./assets/p-sorto.svg" width="49.3%" alt="SortO — JavaFX sorting algorithm visualizer" /></a>
 <a href="https://github.com/ysfw/Chessy"><img src="./assets/p-chessy.svg" width="49.3%" alt="Chessy — C++ CLI chess engine with FEN support" /></a>&nbsp;<a href="https://github.com/ysfw/SFG"><img src="./assets/p-sfg.svg" width="49.3%" alt="SFG — JavaFX Signal Flow Graph solver using Mason's Gain Formula" /></a>
 <a href="https://github.com/ysfw/Saul"><img src="./assets/p-saul.svg" width="49.3%" alt="Saul — Multi-paradigm Smart Study Advisor with Prolog, React Native, and Gemini" /></a>&nbsp;<a href="https://github.com/ysfw/Connect-4"><img src="./assets/p-connect-4.svg" width="49.3%" alt="Connect-4 — 3D Alpha-Beta Minimax AI with live search-tree inspector" /></a>
-<img src="./assets/p-redacted-1.svg" width="49.3%" alt="GIG-17 — Redacted Private Project (In Development)" />&nbsp;<img src="./assets/p-redacted-2.svg" width="49.3%" alt="GIG-18 — Redacted Private Project (Classified)" />
+<a href="https://ysfw.github.io/signal-unknown/"><img src="./assets/p-redacted-1.svg" width="49.3%" alt="GIG-17 — Redacted Private Project (In Development)" /></a>&nbsp;<img src="./assets/p-redacted-2.svg" width="49.3%" alt="GIG-18 — Redacted Private Project (Classified)" />
 
 <br />
 
